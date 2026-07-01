@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMILE — Your Goals, Our Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0A1628;
+    --blue-mid: #1B3A6B;
+    --blue-bright: #2563EB;
+    --blue-light: #E8F0FE;
+    --gold: #C9A84C;
+    --gold-light: #F0D98B;
+    --gold-dark: #8B6914;
+    --white: #FAFAF8;
+    --off-white: #F2F0EB;
+    --gray: #6B6B6B;
+    --gray-light: #E8E6E1;
+    --green: #0D4A2E;
+    --green-mid: #1A7A4A;
+    --green-light: #E8F5EE;
+    --text-dark: #0A0A0A;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: 'Barlow', sans-serif; background: var(--white); color: var(--text-dark); overflow-x: hidden; }
+
+  /* LANG TOGGLE */
+  .lang-en .fr { display: none; }
+  .lang-fr .en { display: none; }
+  body.lang-en .fr, body.lang-fr .en { display: none; }
+  body.lang-fr .fr { display: block; }
+  body.lang-fr span.fr { display: inline; }
+  body.lang-en span.en { display: inline; }
+  body.lang-en span.fr { display: none; }
+  body.lang-fr span.en { display: none; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 0.8rem 4rem; }
+  .nav-logo { display: flex; flex-direction: column; }
+  .nav-logo .wordmark { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--white); letter-spacing: 0.08em; line-height: 1; }
+  .nav-logo .tagline { font-size: 0.6rem; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; margin-top: 2px; }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a { color: rgba(250,250,248,0.75); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--white) !important; padding: 0.5rem 1.2rem; font-weight: 600 !important; }
+  .lang-btn { background: none; border: 1px solid rgba(201,168,76,0.4); color: var(--gold); padding: 0.3rem 0.7rem; font-size: 0.7rem; letter-spacing: 0.1em; cursor: pointer; font-family: 'Barlow', sans-serif; transition: all 0.2s; }
+  .lang-btn:hover { background: var(--gold); color: var(--white); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    background: linear-gradient(135deg, var(--blue) 0%, #0F2545 50%, #162E55 100%);
+    position: relative; overflow: hidden; padding: 8rem 4rem 4rem;
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.3), transparent 70%);
+  }
+  .hero-orb-1 { width: 700px; height: 700px; right: -200px; top: -200px; }
+  .hero-orb-2 { width: 400px; height: 400px; left: 10%; bottom: -100px; background: radial-gradient(circle, rgba(201,168,76,0.12), transparent 70%); }
+  .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 300; color: var(--white); line-height: 1.05; max-width: 900px; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-subtitle { font-size: 1rem; color: rgba(250,250,248,0.6); max-width: 520px; margin-top: 1.5rem; line-height: 1.7; font-weight: 300; }
+  .hero-actions { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+  .btn-gold { background: var(--gold); color: var(--white); padding: 0.9rem 2rem; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; text-decoration: none; transition: all 0.2s; border: none; cursor: pointer; }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-outline { border: 1px solid rgba(250,250,248,0.3); color: var(--white); padding: 0.9rem 2rem; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 400; text-decoration: none; transition: all 0.2s; background: transparent; cursor: pointer; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: rgba(250,250,248,0.4); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(201,168,76,0.15); }
+  .hero-stat .num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--gold); line-height: 1; }
+  .hero-stat .lbl { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(250,250,248,0.5); margin-top: 0.3rem; }
+  .hero-division-strip { position: absolute; right: 4rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 1px; }
+  .hdiv { writing-mode: vertical-lr; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(250,250,248,0.25); padding: 1.5rem 0.5rem; border-left: 1px solid rgba(250,250,248,0.1); transition: all 0.3s; cursor: pointer; }
+  .hdiv:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-eyebrow { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300; line-height: 1.15; }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-body { font-size: 0.95rem; color: var(--gray); line-height: 1.8; max-width: 600px; margin-top: 1rem; font-weight: 300; }
+
+  /* ABOUT */
+  #about { background: var(--off-white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+  .about-visual { position: relative; }
+  .about-card { background: var(--blue); color: var(--white); padding: 2.5rem; position: relative; }
+  .about-card::before { content: ''; position: absolute; top: -10px; left: 10px; right: -10px; bottom: 10px; border: 1px solid var(--gold); z-index: -1; }
+  .about-card .big-letter { font-family: 'Cormorant Garamond', serif; font-size: 8rem; font-weight: 300; color: rgba(201,168,76,0.15); position: absolute; top: -1rem; right: 1.5rem; line-height: 1; pointer-events: none; }
+  .about-card p { font-size: 0.9rem; line-height: 1.8; color: rgba(250,250,248,0.8); font-weight: 300; }
+  .about-card .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; margin-bottom: 1rem; color: var(--gold); }
+  .pillars { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1.5rem; }
+  .pillar { display: flex; align-items: flex-start; gap: 1rem; }
+  .pillar-num { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gold); padding-top: 0.2rem; min-width: 2rem; }
+  .pillar-text h4 { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 0.2rem; }
+  .pillar-text p { font-size: 0.8rem; color: var(--gray); line-height: 1.6; font-weight: 300; }
+
+  /* DIVISIONS */
+  #divisions { background: var(--white); }
+  .divisions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 3rem; }
+  .division-card { position: relative; overflow: hidden; padding: 3rem 2.5rem; min-height: 480px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; transition: transform 0.3s; }
+  .division-card:hover { transform: translateY(-6px); }
+  .division-card.comm { background: var(--blue); }
+  .division-card.prop { background: #1A1410; }
+  .division-card.found { background: var(--green); }
+  .div-bg-letter { position: absolute; top: 0; right: -20px; font-family: 'Cormorant Garamond', serif; font-size: 14rem; font-weight: 300; line-height: 0.85; opacity: 0.06; color: var(--white); pointer-events: none; }
+  .div-accent { width: 40px; height: 2px; margin-bottom: 1.5rem; }
+  .comm .div-accent { background: #5B9BD5; }
+  .prop .div-accent { background: var(--gold); }
+  .found .div-accent { background: #4CAF7A; }
+  .div-eyebrow { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(250,250,248,0.4); margin-bottom: 0.8rem; }
+  .div-title { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; color: var(--white); line-height: 1.1; margin-bottom: 1rem; }
+  .div-desc { font-size: 0.82rem; color: rgba(250,250,248,0.6); line-height: 1.7; font-weight: 300; }
+  .div-services { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .div-tag { font-size: 0.62rem; letter-spacing: 0.08em; padding: 0.25rem 0.6rem; border: 1px solid rgba(250,250,248,0.2); color: rgba(250,250,248,0.6); text-transform: uppercase; }
+  .div-arrow { position: absolute; top: 2.5rem; right: 2.5rem; font-size: 1.2rem; color: rgba(250,250,248,0.3); transition: all 0.3s; }
+  .division-card:hover .div-arrow { color: var(--gold); transform: translateX(4px); }
+
+  /* SERVICES */
+  #services { background: var(--blue); color: var(--white); }
+  #services .section-title { color: var(--white); }
+  #services .section-title em { color: var(--gold); }
+  #services .section-body { color: rgba(250,250,248,0.6); }
+  .services-tabs { display: flex; gap: 0; margin-top: 2.5rem; border-bottom: 1px solid rgba(250,250,248,0.1); }
+  .stab { padding: 0.8rem 1.5rem; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,250,248,0.4); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; background: none; border-top: none; border-left: none; border-right: none; font-family: 'Barlow', sans-serif; }
+  .stab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .stab:hover { color: var(--white); }
+  .services-panel { display: none; margin-top: 2.5rem; }
+  .services-panel.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service-item { padding: 1.5rem; border: 1px solid rgba(250,250,248,0.08); transition: border-color 0.2s; }
+  .service-item:hover { border-color: var(--gold); }
+  .service-icon { font-size: 1.2rem; margin-bottom: 0.8rem; }
+  .service-name { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.03em; color: var(--white); margin-bottom: 0.4rem; }
+  .service-desc { font-size: 0.78rem; color: rgba(250,250,248,0.5); line-height: 1.6; font-weight: 300; }
+
+  /* CLIENTS */
+  #clients { background: var(--off-white); }
+  .clients-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 2rem; }
+  .client-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .client-card { background: var(--white); padding: 2rem; border-left: 3px solid var(--gold); transition: transform 0.2s, box-shadow 0.2s; }
+  .client-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .client-logo-area { width: 56px; height: 56px; background: var(--blue); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .client-logo-area span { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--gold); }
+  .client-name { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .client-type { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+  .client-blurb { font-size: 0.8rem; color: var(--gray); line-height: 1.6; font-weight: 300; }
+  .client-link { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-top: 0.8rem; text-decoration: none; }
+  .client-link:hover { color: var(--gold); }
+
+  /* PORTFOLIO */
+  #portfolio { background: var(--white); }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .portfolio-item { position: relative; overflow: hidden; background: var(--off-white); }
+  .portfolio-thumb { height: 200px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .portfolio-thumb .big-initial { font-family: 'Cormorant Garamond', serif; font-size: 6rem; font-weight: 300; color: rgba(10,22,40,0.12); }
+  .portfolio-thumb.blue { background: var(--blue); }
+  .portfolio-thumb.blue .big-initial { color: rgba(201,168,76,0.25); }
+  .portfolio-thumb.green { background: var(--green); }
+  .portfolio-thumb.green .big-initial { color: rgba(76,175,122,0.3); }
+  .portfolio-thumb.gold-bg { background: #1A1410; }
+  .portfolio-info { padding: 1.2rem 1.5rem 1.5rem; }
+  .portfolio-tag { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .portfolio-name { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .portfolio-desc { font-size: 0.78rem; color: var(--gray); line-height: 1.5; font-weight: 300; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--blue); color: var(--white); }
+  #testimonials .section-title { color: var(--white); }
+  #testimonials .section-body { color: rgba(250,250,248,0.6); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .testi-card { padding: 2rem; border: 1px solid rgba(201,168,76,0.2); position: relative; }
+  .testi-quote { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; color: rgba(201,168,76,0.2); line-height: 1; margin-bottom: 0.5rem; }
+  .testi-text { font-size: 0.88rem; color: rgba(250,250,248,0.75); line-height: 1.7; font-style: italic; font-weight: 300; }
+  .testi-author { margin-top: 1.2rem; border-top: 1px solid rgba(250,250,248,0.08); padding-top: 1rem; }
+  .testi-name { font-size: 0.82rem; font-weight: 600; color: var(--white); }
+  .testi-role { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.1em; margin-top: 0.2rem; }
+
+  /* TEAM */
+  #team { background: var(--off-white); }
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .team-card { background: var(--white); }
+  .team-avatar { height: 160px; background: var(--blue); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .team-avatar .initials { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--gold); }
+  .team-info { padding: 1.2rem; }
+  .team-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .team-role { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .team-div-badge { font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.5rem; display: inline-block; margin-top: 0.3rem; }
+  .badge-comm { background: var(--blue-light); color: var(--white); }
+  .badge-prop { background: #FFF8E8; color: var(--gold-dark); }
+  .badge-found { background: var(--green-light); color: var(--green); }
+  .badge-exec { background: var(--gray-light); color: #444; }
+
+  /* CAREERS */
+  #careers { background: var(--white); }
+  .careers-content { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+  .careers-perks { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1.5rem; }
+  .perk { display: flex; gap: 1rem; align-items: flex-start; }
+  .perk-icon { width: 36px; height: 36px; background: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem; color: var(--gold); }
+  .perk-text h4 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .perk-text p { font-size: 0.78rem; color: var(--gray); line-height: 1.5; font-weight: 300; }
+  .form-card { background: var(--off-white); padding: 2.5rem; }
+  .form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.4rem; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--gray-light); background: var(--white); font-family: 'Barlow', sans-serif; font-size: 0.85rem; color: var(--text-dark); outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { min-height: 100px; resize: vertical; }
+  .form-group select { appearance: none; cursor: pointer; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* NEWS */
+  #news { background: var(--off-white); }
+  .news-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .news-card { background: var(--white); transition: transform 0.2s; }
+  .news-card:hover { transform: translateY(-3px); }
+  .news-thumb { height: 180px; display: flex; align-items: center; justify-content: center; }
+  .news-thumb.n1 { background: var(--blue); }
+  .news-thumb.n2 { background: var(--green); }
+  .news-thumb.n3 { background: #1A1410; }
+  .news-thumb-icon { font-family: 'Cormorant Garamond', serif; font-size: 4rem; color: rgba(201,168,76,0.4); }
+  .news-body { padding: 1.5rem; }
+  .news-date { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .news-headline { font-size: 0.95rem; font-weight: 600; line-height: 1.4; margin-bottom: 0.5rem; }
+  .news-excerpt { font-size: 0.78rem; color: var(--gray); line-height: 1.6; font-weight: 300; }
+  .news-card.featured .news-headline { font-size: 1.2rem; }
+  .news-card.featured .news-excerpt { font-size: 0.85rem; }
+
+  /* CONTACT */
+  #contact { background: var(--blue); color: var(--white); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-title em { color: var(--gold); }
+  #contact .section-body { color: rgba(250,250,248,0.6); }
+  .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; margin-top: 3rem; align-items: start; }
+  .contact-form .form-group label { color: rgba(250,250,248,0.5); }
+  .contact-form .form-group input,
+  .contact-form .form-group select,
+  .contact-form .form-group textarea { background: rgba(250,250,248,0.05); border-color: rgba(250,250,248,0.1); color: var(--white); }
+  .contact-form .form-group input:focus,
+  .contact-form .form-group select:focus,
+  .contact-form .form-group textarea:focus { border-color: var(--gold); }
+  .contact-form .form-group input::placeholder,
+  .contact-form .form-group textarea::placeholder { color: rgba(250,250,248,0.3); }
+  .contact-form .form-group select option { background: var(--blue); }
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+  .contact-block h4 { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .contact-block p { font-size: 0.88rem; color: rgba(250,250,248,0.7); line-height: 1.6; }
+  .contact-block a { color: rgba(250,250,248,0.7); text-decoration: none; }
+  .contact-block a:hover { color: var(--gold); }
+  .wa-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: #25D366; color: white; padding: 0.8rem 1.5rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; text-decoration: none; transition: opacity 0.2s; margin-top: 0.5rem; }
+  .wa-btn:hover { opacity: 0.85; }
+  .social-links { display: flex; gap: 0.8rem; margin-top: 0.5rem; }
+  .social-link { width: 36px; height: 36px; border: 1px solid rgba(250,250,248,0.2); display: flex; align-items: center; justify-content: center; color: rgba(250,250,248,0.5); font-size: 0.7rem; text-decoration: none; transition: all 0.2s; }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* FOOTER */
+  footer { background: #050D1A; color: rgba(250,250,248,0.5); padding: 3rem 4rem; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(250,250,248,0.08); }
+  .footer-brand .wordmark { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--white); }
+  .footer-brand .tagline { font-size: 0.65rem; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; margin-top: 0.3rem; }
+  .footer-brand p { font-size: 0.78rem; margin-top: 1rem; line-height: 1.7; font-weight: 300; max-width: 260px; }
+  .footer-col h5 { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .footer-col a { display: block; font-size: 0.78rem; color: rgba(250,250,248,0.4); text-decoration: none; margin-bottom: 0.5rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; font-size: 0.72rem; }
+
+  /* IMPACT BAR */
+  .impact-bar { background: var(--gold); padding: 1.2rem 4rem; display: flex; justify-content: space-around; align-items: center; }
+  .impact-item { text-align: center; }
+  .impact-item .impact-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--white); line-height: 1; }
+  .impact-item .impact-lbl { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); opacity: 0.7; margin-top: 0.2rem; }
+  .impact-divider { width: 1px; height: 40px; background: rgba(10,22,40,0.2); }
+
+  /* MOBILE NAV */
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+  .menu-toggle span { display: block; width: 22px; height: 1px; background: var(--white); margin: 5px 0; transition: all 0.3s; }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-in { opacity: 0; transition: opacity 0.7s ease; }
+  .fade-in.visible { opacity: 1; }
+
+  @media (max-width: 1024px) {
+    nav { padding: 1rem 2rem; }
+    nav.scrolled { padding: 0.7rem 2rem; }
+    section { padding: 4rem 2rem; }
+    #hero { padding: 7rem 2rem 3rem; }
+    .impact-bar { padding: 1rem 2rem; }
+    footer { padding: 2.5rem 2rem; }
+    .divisions-grid { grid-template-columns: 1fr; }
+    .division-card { min-height: 280px; }
+    .services-panel.active { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .news-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .hero-division-strip { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .clients-intro { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .careers-content { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    nav .nav-links { display: none; }
+    .menu-toggle { display: block; }
+    nav .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--blue); padding: 5rem 2rem 2rem; gap: 1.5rem; z-index: 999; }
+    nav .nav-links.open a { font-size: 1.2rem; }
+    .client-cards { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero-title { font-size: 2.8rem; }
+    .services-panel.active { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .impact-bar { flex-wrap: wrap; gap: 1.5rem; }
+    .impact-divider { display: none; }
+  }
+</style>
+</head>
+<body class="lang-en">
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="wordmark">SMILE</div>
+    <div class="tagline">Your Goals, Our Solutions</div>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="#about"><span class="en">About</span><span class="fr">À Propos</span></a>
+    <a href="#divisions"><span class="en">Divisions</span><span class="fr">Divisions</span></a>
+    <a href="#services"><span class="en">Services</span><span class="fr">Services</span></a>
+    <a href="#portfolio"><span class="en">Portfolio</span><span class="fr">Portfolio</span></a>
+    <a href="#team"><span class="en">Team</span><span class="fr">Équipe</span></a>
+    <a href="#careers"><span class="en">Careers</span><span class="fr">Carrières</span></a>
+    <a href="#contact" class="nav-cta"><span class="en">Contact</span><span class="fr">Contact</span></a>
+    <button class="lang-btn" id="langToggle">FR / EN</button>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-eyebrow">
+    <span class="en">Yaoundé, Cameroon · Est. 2026</span>
+    <span class="fr">Yaoundé, Cameroun · Fondée 2026</span>
+  </div>
+
+  <h1 class="hero-title">
+    <span class="en">Your Goals,<br><em>Our Solutions.</em></span>
+    <span class="fr">Vos Objectifs,<br><em>Nos Solutions.</em></span>
+  </h1>
+
+  <p class="hero-subtitle">
+    <span class="en">SMILE is a structured multi-service ecosystem combining professional communications, property management, and social impact — designed for Cameroon, built for the world.</span>
+    <span class="fr">SMILE est un écosystème multiservices structuré combinant communication professionnelle, gestion immobilière et impact social — conçu pour le Cameroun, bâti pour le monde.</span>
+  </p>
+
+  <div class="hero-actions">
+    <a href="#contact" class="btn-gold">
+      <span class="en">Request a Service</span>
+      <span class="fr">Demander un Service</span>
+    </a>
+    <a href="#divisions" class="btn-outline">
+      <span class="en">Explore Divisions</span>
+      <span class="fr">Découvrir les Divisions</span>
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">3</div>
+      <div class="lbl"><span class="en">Divisions</span><span class="fr">Divisions</span></div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">15+</div>
+      <div class="lbl"><span class="en">Team Members</span><span class="fr">Membres</span></div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">3</div>
+      <div class="lbl"><span class="en">Client Verticals</span><span class="fr">Secteurs</span></div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">∞</div>
+      <div class="lbl"><span class="en">Ambition</span><span class="fr">Ambition</span></div>
+    </div>
+  </div>
+
+  <div class="hero-division-strip">
+    <div class="hdiv" onclick="document.getElementById('divisions').scrollIntoView({behavior:'smooth'})">SMILE Communications</div>
+    <div class="hdiv" onclick="document.getElementById('divisions').scrollIntoView({behavior:'smooth'})">SMILE Property</div>
+    <div class="hdiv" onclick="document.getElementById('divisions').scrollIntoView({behavior:'smooth'})">SMILE Foundation</div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- IMPACT BAR -->
+<div class="impact-bar">
+  <div class="impact-item">
+    <div class="impact-num">500+</div>
+    <div class="impact-lbl"><span class="en">Jobs by Year 3</span><span class="fr">Emplois en An 3</span></div>
+  </div>
+  <div class="impact-divider"></div>
+  <div class="impact-item">
+    <div class="impact-num">100+</div>
+    <div class="impact-lbl"><span class="en">SMEs Supported</span><span class="fr">PME Soutenues</span></div>
+  </div>
+  <div class="impact-divider"></div>
+  <div class="impact-item">
+    <div class="impact-num">400+</div>
+    <div class="impact-lbl"><span class="en">Youth Trained</span><span class="fr">Jeunes Formés</span></div>
+  </div>
+  <div class="impact-divider"></div>
+  <div class="impact-item">
+    <div class="impact-num">20+</div>
+    <div class="impact-lbl"><span class="en">Sports Clubs</span><span class="fr">Clubs Sportifs</span></div>
+  </div>
+  <div class="impact-divider"></div>
+  <div class="impact-item">
+    <div class="impact-num">1,500</div>
+    <div class="impact-lbl"><span class="en">Community Beneficiaries</span><span class="fr">Bénéficiaires</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-eyebrow">
+    <span class="en">About SMILE</span><span class="fr">À Propos</span>
+  </div>
+  <h2 class="section-title fade-up">
+    <span class="en">A structured ecosystem,<br><em>engineered for impact.</em></span>
+    <span class="fr">Un écosystème structuré,<br><em>conçu pour l'impact.</em></span>
+  </h2>
+
+  <div class="about-grid">
+    <div class="about-visual fade-up">
+      <div class="about-card">
+        <div class="big-letter">S</div>
+        <div class="card-title">
+          <span class="en">Our Mission</span>
+          <span class="fr">Notre Mission</span>
+        </div>
+        <p>
+          <span class="en">SMILE is an innovative multi-service agency founded in Yaoundé, Cameroon — combining professional communications, sports management, property management, IT, and institutional support. We place youth development and community impact at the heart of everything we do.</span>
+          <span class="fr">SMILE est une agence multiservices innovante fondée à Yaoundé, au Cameroun — combinant communication professionnelle, gestion sportive, gestion immobilière, informatique et soutien institutionnel. Nous plaçons le développement des jeunes et l'impact communautaire au cœur de tout ce que nous faisons.</span>
+        </p>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <div class="pillar-text">
+              <h4><span class="en">Professionalism</span><span class="fr">Professionnalisme</span></h4>
+              <p><span class="en">World-class standards delivered locally</span><span class="fr">Standards mondiaux livrés localement</span></p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <div class="pillar-text">
+              <h4><span class="en">Youth Empowerment</span><span class="fr">Autonomisation des Jeunes</span></h4>
+              <p><span class="en">75–100 direct jobs created within 3 years</span><span class="fr">75–100 emplois directs créés en 3 ans</span></p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03</div>
+            <div class="pillar-text">
+              <h4><span class="en">Scalable Vision</span><span class="fr">Vision Évolutive</span></h4>
+              <p><span class="en">National reach in 3 years, international in 5</span><span class="fr">National en 3 ans, international en 5</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-up">
+      <p class="section-body" style="max-width:100%">
+        <span class="en">Founded in response to Cameroon's critical challenges — youth unemployment, limited digital infrastructure, informal property management, and underserved sports ecosystems — SMILE delivers structured, professional, and scalable solutions across four core domains. We don't just provide services. We transform individuals, businesses, and organizations from low visibility to recognized, professional, and scalable success.</span>
+        <span class="fr">Fondé pour répondre aux défis critiques du Cameroun — chômage des jeunes, infrastructure numérique limitée, gestion immobilière informelle et écosystèmes sportifs mal desservis — SMILE délivre des solutions structurées, professionnelles et évolutives dans quatre domaines clés. Nous ne fournissons pas seulement des services. Nous transformons les individus, les entreprises et les organisations.</span>
+      </p>
+
+      <div style="margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div style="padding: 1.2rem; background: var(--off-white); border-top: 2px solid var(--blue-bright);">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--white);">2026</div>
+          <div style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); margin-top: 0.3rem;"><span class="en">Founded</span><span class="fr">Fondée</span></div>
+        </div>
+        <div style="padding: 1.2rem; background: var(--off-white); border-top: 2px solid var(--gold);">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--white);">SARL</div>
+          <div style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); margin-top: 0.3rem;"><span class="en">Legal Structure</span><span class="fr">Structure Juridique</span></div>
+        </div>
+        <div style="padding: 1.2rem; background: var(--off-white); border-top: 2px solid var(--green-mid);">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--white);">Yaounde</div>
+          <div style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); margin-top: 0.3rem;"><span class="en">Headquarters</span><span class="fr">Siège Social</span></div>
+        </div>
+        <div style="padding: 1.2rem; background: var(--off-white); border-top: 2px solid #D85A30;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--white);">4</div>
+          <div style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); margin-top: 0.3rem;"><span class="en">Service Pillars</span><span class="fr">Piliers de Service</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <a href="#contact" class="btn-gold" style="display: inline-block;">
+          <span class="en">Partner With Us</span><span class="fr">Devenir Partenaire</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVISIONS -->
+<section id="divisions">
+  <div class="section-eyebrow">
+    <span class="en">Our Divisions</span><span class="fr">Nos Divisions</span>
+  </div>
+  <h2 class="section-title fade-up">
+    <span class="en">Three divisions,<br><em>one unified ecosystem.</em></span>
+    <span class="fr">Trois divisions,<br><em>un écosystème unifié.</em></span>
+  </h2>
+
+  <div class="divisions-grid" style="margin-top: 3rem;">
+    <div class="division-card comm fade-in">
+      <div class="div-bg-letter">C</div>
+      <div class="div-arrow">→</div>
+      <div class="div-accent"></div>
+      <div class="div-eyebrow">Division 01</div>
+      <h3 class="div-title">SMILE<br>Communications</h3>
+      <p class="div-desc">
+        <span class="en">Professional branding, media production, digital strategy, web development, and social media management — elevating visibility for businesses, sports clubs, and institutions across Cameroon.</span>
+        <span class="fr">Branding professionnel, production médiatique, stratégie digitale, développement web et gestion des réseaux sociaux — augmentant la visibilité pour les entreprises et institutions.</span>
+      </p>
+      <div class="div-services">
+        <span class="div-tag">Branding</span>
+        <span class="div-tag">Media</span>
+        <span class="div-tag">Web Dev</span>
+        <span class="div-tag">Social Media</span>
+        <span class="div-tag">Photography</span>
+        <span class="div-tag">Video</span>
+        <span class="div-tag">SEO</span>
+      </div>
+    </div>
+
+    <div class="division-card prop fade-in">
+      <div class="div-bg-letter">P</div>
+      <div class="div-arrow">→</div>
+      <div class="div-accent"></div>
+      <div class="div-eyebrow">Division 02</div>
+      <h3 class="div-title">SMILE<br>Property</h3>
+      <p class="div-desc">
+        <span class="en">Structured property management and real estate services — transparent, professional, and efficient solutions for landlords, tenants, and property investors.</span>
+        <span class="fr">Gestion immobilière structurée et services immobiliers — des solutions transparentes, professionnelles et efficaces pour propriétaires, locataires et investisseurs.</span>
+      </p>
+      <div class="div-services">
+        <span class="div-tag">Tenant Relations</span>
+        <span class="div-tag">Rent Tracking</span>
+        <span class="div-tag">Maintenance</span>
+        <span class="div-tag">Marketing</span>
+        <span class="div-tag">Reporting</span>
+      </div>
+    </div>
+
+    <div class="division-card found fade-in">
+      <div class="div-bg-letter">F</div>
+      <div class="div-arrow">→</div>
+      <div class="div-accent"></div>
+      <div class="div-eyebrow">Division 03</div>
+      <h3 class="div-title">SMILE<br>Foundation</h3>
+      <p class="div-desc">
+        <span class="en">Community development, youth empowerment, social impact, and humanitarian initiatives — the social conscience of the SMILE ecosystem.</span>
+        <span class="fr">Développement communautaire, autonomisation des jeunes, impact social et initiatives humanitaires — la conscience sociale de l'écosystème SMILE.</span>
+      </p>
+      <div class="div-services">
+        <span class="div-tag">Youth Training</span>
+        <span class="div-tag">Sport Dev</span>
+        <span class="div-tag">Community</span>
+        <span class="div-tag">Capacity Building</span>
+        <span class="div-tag">Charitable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-eyebrow">
+    <span class="en">What We Do</span><span class="fr">Ce Que Nous Faisons</span>
+  </div>
+  <h2 class="section-title">
+    <span class="en">Full-spectrum services<br>across <em>every division.</em></span>
+    <span class="fr">Services complets<br>dans <em>chaque division.</em></span>
+  </h2>
+  <p class="section-body">
+    <span class="en">From brand identity to property management — our services are designed to deliver measurable results for every client we serve.</span>
+    <span class="fr">De l'identité de marque à la gestion immobilière — nos services sont conçus pour produire des résultats mesurables.</span>
+  </p>
+
+  <div class="services-tabs">
+    <button class="stab active" data-panel="comm">
+      <span class="en">Communications</span><span class="fr">Communications</span>
+    </button>
+    <button class="stab" data-panel="prop">
+      <span class="en">Property</span><span class="fr">Immobilier</span>
+    </button>
+    <button class="stab" data-panel="found">
+      <span class="en">Foundation</span><span class="fr">Fondation</span>
+    </button>
+    <button class="stab" data-panel="sports">
+      <span class="en">Sports</span><span class="fr">Sports</span>
+    </button>
+  </div>
+
+  <div class="services-panel active" id="panel-comm">
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Social Media Management</span><span class="fr">Gestion des Réseaux Sociaux</span></div>
+      <div class="service-desc"><span class="en">Full-service management, content planning, and growth strategy for all major platforms.</span><span class="fr">Gestion complète, planification de contenu et stratégie de croissance pour toutes les plateformes.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Branding & Visual Identity</span><span class="fr">Branding & Identité Visuelle</span></div>
+      <div class="service-desc"><span class="en">Logo design, brand guidelines, visual systems, and institutional identity development.</span><span class="fr">Design de logo, charte graphique, systèmes visuels et développement d'identité institutionnelle.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Photography & Videography</span><span class="fr">Photographie & Vidéographie</span></div>
+      <div class="service-desc"><span class="en">Professional content creation including photo shoots, video production, and post-production.</span><span class="fr">Création de contenu professionnel incluant photos, vidéos et post-production.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Web Design & Development</span><span class="fr">Design & Développement Web</span></div>
+      <div class="service-desc"><span class="en">Custom website design, development, and ongoing maintenance for businesses and institutions.</span><span class="fr">Conception, développement et maintenance de sites web pour entreprises et institutions.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Digital Marketing & SEO</span><span class="fr">Marketing Digital & SEO</span></div>
+      <div class="service-desc"><span class="en">Search engine optimization, digital campaigns, and online visibility growth strategies.</span><span class="fr">Optimisation SEO, campagnes digitales et stratégies de visibilité en ligne.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">PR & Institutional Communication</span><span class="fr">RP & Communication Institutionnelle</span></div>
+      <div class="service-desc"><span class="en">Public relations, press support, and strategic communication for organizations.</span><span class="fr">Relations publiques, soutien à la presse et communication stratégique pour organisations.</span></div>
+    </div>
+  </div>
+
+  <div class="services-panel" id="panel-prop">
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Tenant Relations Management</span><span class="fr">Gestion des Relations Locataires</span></div>
+      <div class="service-desc"><span class="en">Structured communication and relationship management between landlords and tenants.</span><span class="fr">Communication structurée entre propriétaires et locataires.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Rent Tracking & Payment Control</span><span class="fr">Suivi des Loyers</span></div>
+      <div class="service-desc"><span class="en">Systematic rent collection monitoring, payment tracking, and financial reporting.</span><span class="fr">Surveillance systématique du recouvrement des loyers et rapports financiers.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Maintenance Coordination</span><span class="fr">Coordination de l'Entretien</span></div>
+      <div class="service-desc"><span class="en">End-to-end maintenance scheduling, contractor coordination, and service follow-up.</span><span class="fr">Planification de la maintenance, coordination des entrepreneurs et suivi.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Property Marketing & Leasing</span><span class="fr">Marketing Immobilier</span></div>
+      <div class="service-desc"><span class="en">Professional property listings, marketing campaigns, and tenant acquisition.</span><span class="fr">Annonces immobilières professionnelles, campagnes marketing et acquisition de locataires.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Owner Reporting</span><span class="fr">Rapports aux Propriétaires</span></div>
+      <div class="service-desc"><span class="en">Regular performance reports, financial summaries, and property status updates.</span><span class="fr">Rapports de performance réguliers, résumés financiers et mises à jour.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Real Estate Investment Strategy</span><span class="fr">Stratégie d'Investissement</span></div>
+      <div class="service-desc"><span class="en">Market analysis, investment advisory, and portfolio growth guidance for property investors.</span><span class="fr">Analyse de marché, conseil en investissement et accompagnement de portefeuille.</span></div>
+    </div>
+  </div>
+
+  <div class="services-panel" id="panel-found">
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Youth Training Programs</span><span class="fr">Programmes de Formation Jeunes</span></div>
+      <div class="service-desc"><span class="en">Practical skills training in media, communication, digital tools, and professional development.</span><span class="fr">Formation pratique en médias, communication, outils numériques et développement professionnel.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Mentorship & Capacity Building</span><span class="fr">Mentorat & Renforcement des Capacités</span></div>
+      <div class="service-desc"><span class="en">Structured mentorship programs, leadership development, and professional skills building.</span><span class="fr">Programmes de mentorat structurés, développement du leadership et compétences professionnelles.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Community Outreach</span><span class="fr">Sensibilisation Communautaire</span></div>
+      <div class="service-desc"><span class="en">Charitable initiatives, community awareness campaigns, and social development programs.</span><span class="fr">Initiatives caritatives, campagnes de sensibilisation et programmes de développement social.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Institutional Support</span><span class="fr">Soutien Institutionnel</span></div>
+      <div class="service-desc"><span class="en">Advisory and communication support for NGOs, public institutions, and community organizations.</span><span class="fr">Soutien consultatif et communication pour ONG, institutions publiques et organisations communautaires.</span></div>
+    </div>
+  </div>
+
+  <div class="services-panel" id="panel-sports">
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Club Communication & Media</span><span class="fr">Communication de Club</span></div>
+      <div class="service-desc"><span class="en">Full media coverage, communications strategy, and brand management for football clubs and academies.</span><span class="fr">Couverture médiatique complète, stratégie de communication et gestion de marque pour clubs.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Player Branding & Profiles</span><span class="fr">Branding des Joueurs</span></div>
+      <div class="service-desc"><span class="en">Professional athlete profiles, personal branding, and digital presence development.</span><span class="fr">Profils d'athlètes professionnels, personal branding et développement de présence numérique.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Match Day Media Production</span><span class="fr">Production Jour de Match</span></div>
+      <div class="service-desc"><span class="en">Live content coverage, photography, video highlights, and social media publishing on match days.</span><span class="fr">Couverture live, photographie, vidéos et publication sur les réseaux sociaux le jour du match.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Tournament Media Management</span><span class="fr">Gestion Médias Tournois</span></div>
+      <div class="service-desc"><span class="en">Complete media management for local and regional sports tournaments and events.</span><span class="fr">Gestion médiatique complète pour tournois et événements sportifs locaux et régionaux.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Sponsor Visibility & Promotion</span><span class="fr">Visibilité Sponsors</span></div>
+      <div class="service-desc"><span class="en">Sponsor integration, promotional campaigns, and visibility packages for sports organizations.</span><span class="fr">Intégration de sponsors, campagnes promotionnelles et packages de visibilité.</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <div class="service-name"><span class="en">Talent Spotting & Visibility</span><span class="fr">Détection de Talents</span></div>
+      <div class="service-desc"><span class="en">Helping talented athletes gain visibility through professional media and communication strategies.</span><span class="fr">Aider les athlètes talentueux à gagner en visibilité grâce à des stratégies médias professionnelles.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="section-eyebrow">
+    <span class="en">Our Clients</span><span class="fr">Nos Clients</span>
+  </div>
+  <div class="clients-intro">
+    <div>
+      <h2 class="section-title fade-up">
+        <span class="en">Trusted by those<br><em>building something real.</em></span>
+        <span class="fr">La confiance de ceux<br><em>qui bâtissent quelque chose de réel.</em></span>
+      </h2>
+    </div>
+    <div>
+      <p class="section-body" style="margin-top:0">
+        <span class="en">We serve businesses, sports academies, entrepreneurs, NGOs, and creatives across Cameroon — providing professional-grade services that elevate their visibility, structure their communications, and accelerate their growth.</span>
+        <span class="fr">Nous servons des entreprises, académies sportives, entrepreneurs, ONG et créatifs à travers le Cameroun — fournissant des services professionnels qui augmentent leur visibilité et accélèrent leur croissance.</span>
+      </p>
+      <a href="#contact" class="btn-gold" style="display:inline-block;margin-top:1.5rem;">
+        <span class="en">Become a Client</span><span class="fr">Devenir Client</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="client-cards">
+    <div class="client-card fade-up">
+      <div class="client-logo-area"><span>A</span></div>
+      <div class="client-name">Agneau de Dieu Academy</div>
+      <div class="client-type"><span class="en">Sports Academy</span><span class="fr">Académie Sportive</span></div>
+      <p class="client-blurb">
+        <span class="en">SMILE provides comprehensive media coverage, club communication, player branding, and match-day production for this football academy — elevating visibility and talent development.</span>
+        <span class="fr">SMILE fournit une couverture médiatique complète, communication de club, branding des joueurs et production le jour du match pour cette académie de football.</span>
+      </p>
+      <a href="#contact" class="client-link"><span class="en">View Case Study →</span><span class="fr">Voir l'Étude →</span></a>
+    </div>
+
+    <div class="client-card fade-up">
+      <div class="client-logo-area"><span>M</span></div>
+      <div class="client-name">Millie Signatures</div>
+      <div class="client-type"><span class="en">Fashion & Lifestyle Brand</span><span class="fr">Mode & Lifestyle</span></div>
+      <p class="client-blurb">
+        <span class="en">SMILE handles brand strategy, social media management, and content creation for this fashion and lifestyle brand — driving digital growth and brand recognition.</span>
+        <span class="fr">SMILE gère la stratégie de marque, la gestion des réseaux sociaux et la création de contenu pour cette marque de mode et lifestyle.</span>
+      </p>
+      <a href="#contact" class="client-link"><span class="en">View Case Study →</span><span class="fr">Voir l'Étude →</span></a>
+    </div>
+
+    <div class="client-card fade-up">
+      <div class="client-logo-area"><span>L</span></div>
+      <div class="client-name">Luam's Beauty</div>
+      <div class="client-type"><span class="en">Beauty & Wellness</span><span class="fr">Beauté & Bien-être</span></div>
+      <p class="client-blurb">
+        <span class="en">A beauty and wellness brand for which SMILE developed a full digital presence — including visual identity, social media strategy, photography, and client engagement campaigns.</span>
+        <span class="fr">Une marque de beauté pour laquelle SMILE a développé une présence digitale complète — identité visuelle, stratégie réseaux sociaux, photographie et campagnes d'engagement.</span>
+      </p>
+      <a href="#contact" class="client-link"><span class="en">View Case Study →</span><span class="fr">Voir l'Étude →</span></a>
+    </div>
+
+    <div class="client-card fade-up" style="border-left-color: var(--gold); border-left-style: solid;">
+      <div class="client-logo-area" style="background: var(--off-white);"><span style="color: var(--gray);">+</span></div>
+      <div class="client-name" style="color: var(--gray);">
+        <span class="en">Your Organization</span><span class="fr">Votre Organisation</span>
+      </div>
+      <div class="client-type" style="color: var(--gray);">
+        <span class="en">Join Our Client Family</span><span class="fr">Rejoignez Notre Famille</span>
+      </div>
+      <p class="client-blurb">
+        <span class="en">Whether you're a business, sports club, NGO, or creative — SMILE is ready to elevate your visibility and scale your success.</span>
+        <span class="fr">Que vous soyez une entreprise, club sportif, ONG ou créatif — SMILE est prêt à augmenter votre visibilité et faire évoluer votre succès.</span>
+      </p>
+      <a href="#contact" class="client-link"><span class="en">Get in Touch →</span><span class="fr">Nous Contacter →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-eyebrow">
+    <span class="en">Portfolio</span><span class="fr">Portfolio</span>
+  </div>
+  <h2 class="section-title fade-up">
+    <span class="en">Work that speaks<br><em>for itself.</em></span>
+    <span class="fr">Un travail qui parle<br><em>de lui-même.</em></span>
+  </h2>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-item fade-up">
+      <div class="portfolio-thumb blue">
+        <div class="big-initial">A</div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag"><span class="en">Sports Media</span><span class="fr">Médias Sportifs</span></div>
+        <div class="portfolio-name">Agneau de Dieu Academy</div>
+        <p class="portfolio-desc">
+          <span class="en">Full digital transformation — club branding, match-day content, player profiles, and social media growth strategy.</span>
+          <span class="fr">Transformation digitale complète — branding de club, contenu de match, profils joueurs et stratégie de croissance réseaux sociaux.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="portfolio-item fade-up">
+      <div class="portfolio-thumb gold-bg">
+        <div class="big-initial">M</div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag"><span class="en">Brand Identity</span><span class="fr">Identité de Marque</span></div>
+        <div class="portfolio-name">Millie Signatures</div>
+        <p class="portfolio-desc">
+          <span class="en">Comprehensive brand identity, social media management, content creation, and digital strategy for a growing fashion label.</span>
+          <span class="fr">Identité de marque complète, gestion réseaux sociaux, création de contenu et stratégie digitale pour une marque de mode en plein essor.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="portfolio-item fade-up">
+      <div class="portfolio-thumb green">
+        <div class="big-initial">L</div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag"><span class="en">Digital Presence</span><span class="fr">Présence Digitale</span></div>
+        <div class="portfolio-name">Luam's Beauty</div>
+        <p class="portfolio-desc">
+          <span class="en">Visual identity, photography direction, social campaign management, and client engagement strategy for a beauty and wellness brand.</span>
+          <span class="fr">Identité visuelle, direction photo, gestion de campagnes sociales et stratégie d'engagement pour une marque de beauté.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-eyebrow">
+    <span class="en">Testimonials</span><span class="fr">Témoignages</span>
+  </div>
+  <h2 class="section-title">
+    <span class="en">What our clients<br><em>say about us.</em></span>
+    <span class="fr">Ce que disent<br><em>nos clients.</em></span>
+  </h2>
+
+  <div class="testimonials-grid">
+    <div class="testi-card fade-up">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">
+        <span class="en">SMILE transformed our academy's digital presence completely. Our match coverage now feels truly professional, and our players are getting recognized at a national level.</span>
+        <span class="fr">SMILE a complètement transformé la présence digitale de notre académie. Notre couverture de match est maintenant vraiment professionnelle, et nos joueurs sont reconnus à l'échelle nationale.</span>
+      </p>
+      <div class="testi-author">
+        <div class="testi-name">Agneau de Dieu Academy</div>
+        <div class="testi-role"><span class="en">Football Academy, Yaoundé</span><span class="fr">Académie de Football, Yaoundé</span></div>
+      </div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">
+        <span class="en">The team at SMILE understood our brand vision immediately and delivered content that exceeded every expectation. Our social media engagement has grown significantly since working with them.</span>
+        <span class="fr">L'équipe de SMILE a immédiatement compris notre vision et a livré du contenu qui a dépassé toutes nos attentes. Notre engagement sur les réseaux sociaux a considérablement augmenté.</span>
+      </p>
+      <div class="testi-author">
+        <div class="testi-name">Millie Signatures</div>
+        <div class="testi-role"><span class="en">Fashion Brand, Cameroon</span><span class="fr">Marque de Mode, Cameroun</span></div>
+      </div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">
+        <span class="en">Professional, creative, and reliable. SMILE brought a level of expertise and dedication to our brand that we hadn't found anywhere else. Highly recommended.</span>
+        <span class="fr">Professionnel, créatif et fiable. SMILE a apporté un niveau d'expertise et de dévouement à notre marque que nous n'avions trouvé nulle part ailleurs. Fortement recommandé.</span>
+      </p>
+      <div class="testi-author">
+        <div class="testi-name">Luam's Beauty</div>
+        <div class="testi-role"><span class="en">Beauty & Wellness, Cameroon</span><span class="fr">Beauté & Bien-être, Cameroun</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-eyebrow">
+    <span class="en">Our Team</span><span class="fr">Notre Équipe</span>
+  </div>
+  <h2 class="section-title fade-up">
+    <span class="en">The people<br><em>behind the vision.</em></span>
+    <span class="fr">Les personnes<br><em>derrière la vision.</em></span>
+  </h2>
+  <p class="section-body">
+    <span class="en">A driven team of young professionals aged 18–33, committed to delivering world-class service from Yaoundé to the world.</span>
+    <span class="fr">Une équipe de jeunes professionnels âgés de 18 à 33 ans, déterminés à offrir un service de classe mondiale depuis Yaoundé jusqu'au monde entier.</span>
+  </p>
+
+  <div class="team-grid" style="margin-top: 2.5rem;">
+    <div class="team-card fade-in">
+      <div class="team-avatar" style="background: #0F2545;">
+        <div class="initials">FM</div>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Fanka Michel</div>
+        <div class="team-role"><span class="en">CEO & Co-Founder</span><span class="fr">PDG & Co-Fondateur</span></div>
+        <div class="team-div-badge badge-exec">Executive</div>
+      </div>
+    </div>
+
+    <div class="team-card fade-in">
+      <div class="team-avatar" style="background: #162E55;">
+        <div class="initials">JK</div>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Josephina Kong</div>
+        <div class="team-role"><span class="en">COO & Foundation Director</span><span class="fr">DG & Directrice Fondation</span></div>
+        <div class="team-div-badge badge-found">Foundation</div>
+      </div>
+    </div>
+
+    <div class="team-card fade-in">
+      <div class="team-avatar" style="background: #1A1410;">
+        <div class="initials">AB</div>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Abole Belsi</div>
+        <div class="team-role"><span class="en">Property Director</span><span class="fr">Directeur Immobilier</span></div>
+        <div class="team-div-badge badge-prop">Property</div>
+      </div>
+    </div>
+
+    <div class="team-card fade-in">
+      <div class="team-avatar" style="background: #0A1628;">
+        <div class="initials">PZ</div>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Prisca Zilla</div>
+        <div class="team-role"><span class="en">Administrative Support</span><span class="fr">Soutien Administratif</span></div>
+        <div class="team-div-badge badge-exec">Admin</div>
+      </div>
+    </div>
+
+    <div class="team-card fade-in">
+      <div class="team-avatar" style="background: #1B3A6B;">
+        <div class="initials">GA</div>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Gareth Azenaku</div>
+        <div class="team-role"><span class="en">Graphic Design Unit</span><span class="fr">Design Graphique</span></div>
+        <div class="team-div-badge badge-comm">Communications</div>
+      </div>
+    </div>
+
+    <div class="team-card fade-in">
+      <div class="team-avatar" style="background: #1B3A6B;">
+        <div class="initials">AB</div>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Adamou Boris</div>
+        <div class="team-role"><span class="en">Web Development</span><span class="fr">Développement Web</span></div>
+        <div class="team-div-badge badge-comm">Communications</div>
+      </div>
+    </div>
+
+    <div class="team-card fade-in">
+      <div class="team-avatar" style="background: #1B3A6B;">
+        <div class="initials">NL</div>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Ngale Laure</div>
+        <div class="team-role"><span class="en">Videography & Production</span><span class="fr">Vidéographie & Production</span></div>
+        <div class="team-div-badge badge-comm">Communications</div>
+      </div>
+    </div>
+
+    <div class="team-card fade-in">
+      <div class="team-avatar" style="background: #1B3A6B;">
+        <div class="initials">DI</div>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Douglas Ife</div>
+        <div class="team-role"><span class="en">Project Management</span><span class="fr">Gestion de Projet</span></div>
+        <div class="team-div-badge badge-comm">Communications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section id="careers">
+  <div class="section-eyebrow">
+    <span class="en">Join SMILE</span><span class="fr">Rejoignez SMILE</span>
+  </div>
+  <h2 class="section-title fade-up">
+    <span class="en">Build something<br><em>that matters.</em></span>
+    <span class="fr">Construisez quelque chose<br><em>qui compte.</em></span>
+  </h2>
+
+  <div class="careers-content">
+    <div>
+      <p class="section-body" style="max-width:100%">
+        <span class="en">SMILE is building the next generation of Cameroon's creative, digital, and business professionals. We hire for potential, passion, and purpose — not just credentials.</span>
+        <span class="fr">SMILE forme la prochaine génération de professionnels créatifs, digitaux et commerciaux du Cameroun. Nous recrutons pour le potentiel, la passion et le but — pas seulement les diplômes.</span>
+      </p>
+
+      <div class="careers-perks">
+        <div class="perk">
+          <div class="perk-icon">★</div>
+          <div class="perk-text">
+            <h4><span class="en">Youth-First Culture</span><span class="fr">Culture Jeune d'Abord</span></h4>
+            <p><span class="en">We employ professionals aged 18–33, prioritizing youth development and practical experience.</span><span class="fr">Nous employons des professionnels de 18 à 33 ans, prioritisant le développement des jeunes.</span></p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">◈</div>
+          <div class="perk-text">
+            <h4><span class="en">Mentorship & Growth</span><span class="fr">Mentorat & Croissance</span></h4>
+            <p><span class="en">Continuous learning, mentorship programs, and structured career development paths.</span><span class="fr">Apprentissage continu, programmes de mentorat et parcours de développement de carrière.</span></p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">◇</div>
+          <div class="perk-text">
+            <h4><span class="en">Real Impact</span><span class="fr">Impact Réel</span></h4>
+            <p><span class="en">Work on projects that transform businesses and communities across Cameroon.</span><span class="fr">Travaillez sur des projets qui transforment les entreprises et les communautés à travers le Cameroun.</span></p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">◉</div>
+          <div class="perk-text">
+            <h4><span class="en">Flexible Employment Model</span><span class="fr">Modèle d'Emploi Flexible</span></h4>
+            <p><span class="en">Full-time, part-time, and freelance opportunities across all divisions and departments.</span><span class="fr">Opportunités à temps plein, partiel et freelance dans toutes les divisions et départements.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card fade-up">
+      <h3 class="form-title">
+        <span class="en">Apply to Join</span><span class="fr">Postuler</span>
+      </h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label><span class="en">First Name</span><span class="fr">Prénom</span></label>
+          <input type="text" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label><span class="en">Last Name</span><span class="fr">Nom</span></label>
+          <input type="text" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label><span class="en">Email Address</span><span class="fr">Adresse Email</span></label>
+        <input type="email" placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label><span class="en">Division of Interest</span><span class="fr">Division d'Intérêt</span></label>
+        <select>
+          <option><span class="en">SMILE Communications</span></option>
+          <option><span class="en">SMILE Property Management</span></option>
+          <option><span class="en">SMILE Foundation</span></option>
+          <option><span class="en">Any Division</span></option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><span class="en">Role / Expertise</span><span class="fr">Rôle / Expertise</span></label>
+        <input type="text" placeholder="e.g. Graphic Designer, Web Developer">
+      </div>
+      <div class="form-group">
+        <label><span class="en">Why SMILE?</span><span class="fr">Pourquoi SMILE ?</span></label>
+        <textarea placeholder="Tell us your motivation..."></textarea>
+      </div>
+      <button class="btn-gold" style="width:100%; border:none; cursor:pointer; font-family:'Barlow',sans-serif; font-size:0.78rem;">
+        <span class="en">Submit Application</span><span class="fr">Soumettre la Candidature</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="section-eyebrow">
+    <span class="en">News & Updates</span><span class="fr">Actualités</span>
+  </div>
+  <h2 class="section-title fade-up">
+    <span class="en">Latest from<br><em>the SMILE ecosystem.</em></span>
+    <span class="fr">Les dernières nouvelles<br><em>de l'écosystème SMILE.</em></span>
+  </h2>
+
+  <div class="news-grid">
+    <div class="news-card featured fade-up">
+      <div class="news-thumb n1">
+        <div class="news-thumb-icon">S</div>
+      </div>
+      <div class="news-body">
+        <div class="news-date">April 2026</div>
+        <h3 class="news-headline">
+          <span class="en">SMILE Officially Launches in Yaoundé — A New Era for Cameroon's Creative Industry</span>
+          <span class="fr">SMILE Lance Officiellement à Yaoundé — Une Nouvelle Ère pour l'Industrie Créative</span>
+        </h3>
+        <p class="news-excerpt">
+          <span class="en">SMILE Communications officially opens its doors in Yaoundé, Cameroon, becoming the city's first structured multi-service creative agency targeting youth empowerment, digital transformation, and professional communications.</span>
+          <span class="fr">SMILE Communications ouvre officiellement ses portes à Yaoundé, devenant la première agence créative multiservices structurée de la ville ciblant l'autonomisation des jeunes et la transformation digitale.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="news-card fade-up">
+      <div class="news-thumb n2">
+        <div class="news-thumb-icon">F</div>
+      </div>
+      <div class="news-body">
+        <div class="news-date">May 2026</div>
+        <h3 class="news-headline">
+          <span class="en">SMILE Foundation Launches Youth Training Initiative</span>
+          <span class="fr">La Fondation SMILE Lance son Initiative de Formation</span>
+        </h3>
+        <p class="news-excerpt">
+          <span class="en">The SMILE Foundation announces its first cohort of youth training, targeting 40 young professionals in Year 1.</span>
+          <span class="fr">La Fondation SMILE annonce sa première cohorte de formation de jeunes, ciblant 40 jeunes professionnels en An 1.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="news-card fade-up">
+      <div class="news-thumb n3">
+        <div class="news-thumb-icon">P</div>
+      </div>
+      <div class="news-body">
+        <div class="news-date">May 2026</div>
+        <h3 class="news-headline">
+          <span class="en">SMILE Property Division Begins Operations</span>
+          <span class="fr">La Division Immobilière de SMILE Commence ses Opérations</span>
+        </h3>
+        <p class="news-excerpt">
+          <span class="en">SMILE Property Management launches structured property services, targeting 20 properties under management in its first year.</span>
+          <span class="fr">SMILE Property Management lance des services immobiliers structurés, ciblant 20 propriétés sous gestion dès la première année.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-eyebrow">
+    <span class="en">Contact</span><span class="fr">Contact</span>
+  </div>
+  <h2 class="section-title">
+    <span class="en">Let's build something<br><em>extraordinary together.</em></span>
+    <span class="fr">Construisons quelque chose<br><em>d'extraordinaire ensemble.</em></span>
+  </h2>
+  <p class="section-body">
+    <span class="en">Whether you need communications, property management, or want to explore partnership — we're ready to listen and deliver.</span>
+    <span class="fr">Que vous ayez besoin de communication, de gestion immobilière, ou souhaitiez explorer un partenariat — nous sommes prêts à écouter et à livrer.</span>
+  </p>
+
+  <div class="contact-grid">
+    <div class="contact-form fade-up">
+      <div class="form-row">
+        <div class="form-group">
+          <label><span class="en">Full Name</span><span class="fr">Nom Complet</span></label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label><span class="en">Organisation</span><span class="fr">Organisation</span></label>
+          <input type="text" placeholder="Your company / club">
+        </div>
+      </div>
+      <div class="form-group">
+        <label><span class="en">Email</span><span class="fr">Email</span></label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label><span class="en">Service of Interest</span><span class="fr">Service d'Intérêt</span></label>
+        <select>
+          <option value="">-- <span class="en">Select a service</span><span class="fr">Choisir un service</span> --</option>
+          <option>Communications & Branding</option>
+          <option>Social Media Management</option>
+          <option>Web Design & Development</option>
+          <option>Photography & Video</option>
+          <option>Sports Media & Club Services</option>
+          <option>Property Management</option>
+          <option>Youth Training Program</option>
+          <option>Partnership / Collaboration</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><span class="en">Message</span><span class="fr">Message</span></label>
+        <textarea placeholder="Tell us about your project or goals..." style="min-height: 130px;"></textarea>
+      </div>
+      <button class="btn-gold" style="width:100%; border:none; cursor:pointer; font-family:'Barlow',sans-serif; font-size:0.78rem; padding: 1rem;">
+        <span class="en">Send Message</span><span class="fr">Envoyer le Message</span>
+      </button>
+    </div>
+
+    <div class="contact-info fade-up">
+      <div class="contact-block">
+        <h4><span class="en">Location</span><span class="fr">Localisation</span></h4>
+        <p>Yaoundé, Centre Region<br>Cameroon, Central Africa</p>
+      </div>
+
+      <div class="contact-block">
+        <h4><span class="en">Phone & WhatsApp</span><span class="fr">Téléphone & WhatsApp</span></h4>
+        <p><a href="tel:+237687081044">+237 687 081 044</a></p>
+        <a href="https://wa.me/237687081044" class="wa-btn" target="_blank">
+          <span>◉</span>
+          <span class="en">Chat on WhatsApp</span><span class="fr">WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="contact-block">
+        <h4><span class="en">Website</span><span class="fr">Site Web</span></h4>
+        <p><a href="https://smile-project-alpha.vercel.app/" target="_blank">smile-project-alpha.vercel.app</a></p>
+      </div>
+
+      <div class="contact-block">
+        <h4><span class="en">Follow SMILE</span><span class="fr">Suivre SMILE</span></h4>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Instagram">IG</a>
+          <a href="#" class="social-link" title="Facebook">FB</a>
+          <a href="#" class="social-link" title="YouTube">YT</a>
+          <a href="#" class="social-link" title="LinkedIn">LI</a>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem; padding: 1.5rem; border: 1px solid rgba(201,168,76,0.2);">
+        <div style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem;">
+          <span class="en">Real Estate Arm</span><span class="fr">Division Immobilière</span>
+        </div>
+        <p style="font-size: 0.82rem; color: rgba(250,250,248,0.6); line-height: 1.6; font-weight: 300;">
+          <span class="en">For property management inquiries, landlord services, or real estate investment consultations — reach us directly.</span>
+          <span class="fr">Pour des demandes de gestion immobilière, services propriétaires ou consultations en investissement immobilier — contactez-nous directement.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="wordmark">SMILE</div>
+      <div class="tagline">Your Goals, Our Solutions.</div>
+      <p>
+        <span class="en">A structured multi-service ecosystem built for Cameroon — combining professional communications, property management, and social impact.</span>
+        <span class="fr">Un écosystème multiservices structuré conçu pour le Cameroun — combinant communication professionnelle, gestion immobilière et impact social.</span>
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h5><span class="en">Divisions</span><span class="fr">Divisions</span></h5>
+      <a href="#divisions">SMILE Communications</a>
+      <a href="#divisions">SMILE Property</a>
+      <a href="#divisions">SMILE Foundation</a>
+    </div>
+
+    <div class="footer-col">
+      <h5><span class="en">Services</span><span class="fr">Services</span></h5>
+      <a href="#services"><span class="en">Branding & Identity</span><span class="fr">Branding & Identité</span></a>
+      <a href="#services"><span class="en">Social Media</span><span class="fr">Réseaux Sociaux</span></a>
+      <a href="#services"><span class="en">Web Development</span><span class="fr">Développement Web</span></a>
+      <a href="#services"><span class="en">Sports Media</span><span class="fr">Médias Sportifs</span></a>
+      <a href="#services"><span class="en">Property Management</span><span class="fr">Gestion Immobilière</span></a>
+    </div>
+
+    <div class="footer-col">
+      <h5><span class="en">Company</span><span class="fr">Société</span></h5>
+      <a href="#about"><span class="en">About</span><span class="fr">À Propos</span></a>
+      <a href="#team"><span class="en">Team</span><span class="fr">Équipe</span></a>
+      <a href="#careers"><span class="en">Careers</span><span class="fr">Carrières</span></a>
+      <a href="#news"><span class="en">News</span><span class="fr">Actualités</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="fr">Contact</span></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 SMILE Communications. <span class="en">All rights reserved.</span><span class="fr">Tous droits réservés.</span></span>
+    <span style="font-size:0.65rem;letter-spacing:0.1em;">Yaoundé, Cameroon · +237 687 081 044</span>
+  </div>
+</footer>
+
+<script>
+  // Language toggle
+  const body = document.body;
+  const langBtn = document.getElementById('langToggle');
+  let currentLang = 'en';
+  body.classList.add('lang-en');
+
+  langBtn.addEventListener('click', () => {
+    if (currentLang === 'en') {
+      body.classList.remove('lang-en');
+      body.classList.add('lang-fr');
+      currentLang = 'fr';
+      langBtn.textContent = 'EN / FR';
+    } else {
+      body.classList.remove('lang-fr');
+      body.classList.add('lang-en');
+      currentLang = 'en';
+      langBtn.textContent = 'FR / EN';
+    }
+  });
+
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Services tabs
+  document.querySelectorAll('.stab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.stab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.services-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+    });
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.fade-up, .fade-in').forEach(el => observer.observe(el));
+
+  // Stagger children
+  document.querySelectorAll('.divisions-grid, .team-grid, .portfolio-grid, .client-cards, .testimonials-grid').forEach(grid => {
+    grid.querySelectorAll('.fade-in, .fade-up').forEach((child, i) => {
+      child.style.transitionDelay = (i * 0.1) + 's';
+    });
+  });
+</script>
+</body>
+</html>

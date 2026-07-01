@@ -1,0 +1,444 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet the SMILE team - the people behind Cameroon's leading structured creative agency.">
+  <meta property="og:title" content="SMILE Team - Meet the People">
+  <title>SMILE Team - Meet the People Behind the Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* Team cards */
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .team-grid.trio { grid-template-columns: repeat(3, 1fr); max-width: 860px; }
+    .team-grid.duo { grid-template-columns: repeat(2, 1fr); max-width: 560px; }
+
+    .member-card {
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      background: var(--navy-mid);
+      transition: border-color .3s, transform .3s var(--ease-out);
+    }
+    .member-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+
+    .member-photo {
+      width: 100%; aspect-ratio: 3/4;
+      overflow: hidden; position: relative;
+      background: var(--navy-light);
+    }
+    .member-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      display: block;
+      transition: transform .5s var(--ease-out);
+    }
+    .member-card:hover .member-photo img { transform: scale(1.04); }
+    .member-photo-empty {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: .5rem;
+      background: rgba(11,28,53,.8);
+      border-bottom: 1px dashed rgba(201,168,76,.2);
+    }
+    .member-photo-empty svg { opacity: .15; }
+    .member-photo-empty span {
+      font-family: var(--font-display);
+      font-size: .6rem; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--muted);
+      opacity: .5;
+    }
+
+    .member-info { padding: 1.25rem 1.5rem 1.5rem; }
+    .member-name {
+      font-family: var(--font-display);
+      font-size: 1rem; font-weight: 700;
+      margin-bottom: .2rem;
+    }
+    .member-role {
+      font-family: var(--font-display);
+      font-size: .65rem; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: .6rem;
+    }
+    .member-bio { font-size: .82rem; color: var(--muted); line-height: 1.65; }
+
+    /* Leadership special */
+    .leader-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2rem; margin-bottom: 2rem;
+    }
+    .leader-card {
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      overflow: hidden; display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      background: var(--navy-mid);
+      transition: border-color .3s;
+    }
+    .leader-card:hover { border-color: var(--gold); }
+    .leader-photo {
+      overflow: hidden; position: relative;
+      min-height: 280px;
+    }
+    .leader-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      display: block;
+      transition: transform .6s var(--ease-out);
+    }
+    .leader-card:hover .leader-photo img { transform: scale(1.04); }
+    .leader-info { padding: 2rem; display: flex; flex-direction: column; justify-content: center; }
+    .leader-label {
+      font-family: var(--font-display);
+      font-size: .62rem; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: .5rem;
+    }
+    .leader-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem; font-weight: 700;
+      line-height: 1.15; margin-bottom: .4rem;
+    }
+    .leader-role {
+      font-family: var(--font-display);
+      font-size: .7rem; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .leader-bio { font-size: .88rem; color: var(--muted); line-height: 1.75; }
+
+    /* Org chart image */
+    .org-chart-img {
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      overflow: hidden; width: 100%;
+    }
+    .org-chart-img img { width: 100%; display: block; }
+
+    /* Ambassador */
+    .amb-full {
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 3rem; align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      overflow: hidden; background: var(--navy-mid);
+    }
+    .amb-photo { height: 460px; overflow: hidden; }
+    .amb-photo img { width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .6s var(--ease-out); }
+    .amb-full:hover .amb-photo img { transform:scale(1.03); }
+    .amb-text { padding: 3rem 3rem 3rem 0; }
+
+    @media(max-width:1024px){
+      .team-grid { grid-template-columns: repeat(3,1fr); }
+      .leader-grid { grid-template-columns: 1fr; }
+      .leader-card { grid-template-columns: 1fr 1.5fr; }
+      .amb-full { grid-template-columns:1fr; }
+      .amb-photo { height:280px; }
+      .amb-text { padding:2rem; }
+    }
+    @media(max-width:768px){
+      .team-grid { grid-template-columns: repeat(2,1fr); }
+      .team-grid.trio { grid-template-columns: repeat(2,1fr); }
+      .leader-card { grid-template-columns: 1fr; }
+      .leader-photo { min-height:220px; }
+    }
+  </style>
+</head>
+<body class="lang-en" data-page="team">
+
+  <div class="preloader" id="preloader">
+    <div class="preloader-brand">SMILE</div>
+    <div class="preloader-line"></div>
+  </div>
+  <div id="header"></div>
+
+  <main class="page-shell">
+
+    <!-- ══ HERO ══════════════════════════════════════════════ -->
+    <section class="hero-secondary fade-up">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow" data-translate="Our People">Our People</div>
+          <h1 class="hero-title"><span data-translate="The team that builds">The team that builds</span><br><em data-translate="real results.">real results.</em></h1>
+          <p class="hero-text" data-translate="A structured, multi-talented team of communicators, creatives, developers, and strategists united by one mission: your goals, our solutions.">A structured, multi-talented team of communicators, creatives, developers, and strategists, united by one mission: your goals, our solutions.</p>
+        </div>
+        <div class="hero-visual" style="overflow:hidden;">
+          <img src="../images/Full Team Photo.jpg" alt="SMILE team group photo" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ LEADERSHIP ══════════════════════════════════════════ -->
+    <section class="section">
+      <div class="section-eyebrow" data-translate="Leadership">Leadership</div>
+      <h2 class="section-title" style="margin-bottom:2rem;"><span data-translate="Founders & ">Founders & </span><em data-translate="Directors.">Directors.</em></h2>
+
+      <div class="leader-grid fade-up">
+        <!-- CEO -->
+        <div class="leader-card">
+          <div class="leader-photo">
+            <img src="../images/Fanka Michel.jpg" alt="Fanka Michel - CEO & Co-Founder" loading="lazy">
+          </div>
+          <div class="leader-info">
+            <div class="leader-label" data-translate="CEO & Co-Founder">CEO &amp; Co-Founder</div>
+            <div class="leader-name">Fanka Michel</div>
+            <div class="leader-role" data-translate="SMILE Communications Director">SMILE Communications Director</div>
+            <p class="leader-bio" data-translate="The visionary behind SMILE, Fanka Michel built the agency as a structured system to solve a real gap the lack of visibility, organisation, and opportunity for talents, businesses, and institutions across Cameroon and beyond.">The visionary behind SMILE, Fanka Michel built the agency as a structured system to solve a real gap the lack of visibility, organisation, and opportunity for talents, businesses, and institutions across Cameroon and beyond.</p>
+          </div>
+        </div>
+        <!-- COO -->
+        <div class="leader-card">
+          <div class="leader-photo">
+            <img src="../images/Josephina Kong.jpg" alt="Josephina Kong - COO" loading="lazy">
+          </div>
+          <div class="leader-info">
+            <div class="leader-label" data-translate="Chief Operating Officer">Chief Operating Officer</div>
+            <div class="leader-name">Josephina Kong</div>
+            <div class="leader-role" data-translate="COO & SMILE Foundation Director">COO &amp; SMILE Foundation Director</div>
+            <p class="leader-bio" data-translate="Josephina leads SMILE's daily operations and heads the Foundation ensuring that SMILE's growth extends into meaningful community impact, youth empowerment, and strategic operations excellence.">Josephina leads SMILE's daily operations and heads the Foundation ensuring that SMILE's growth extends into meaningful community impact, youth empowerment, and strategic operations excellence.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Directors row -->
+      <h3 style="font-family:var(--font-display);font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;" data-translate="Division Directors">Division Directors</h3>
+      <div class="team-grid trio fade-up">
+        <!-- Fanka Michel also directs SMILE Com, shown above -->
+        <!-- Abole Fabrice - no photo -->
+        <div class="member-card">
+          <div class="member-photo member-photo-empty">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Photo Coming Soon</span>
+          </div>
+          <div class="member-info">
+            <div class="member-name">Abole Fabrice</div>
+            <div class="member-role">Property Director</div>
+            <div class="member-bio" data-translate="Leads SMILE Property Management overseeing tenant relations, property marketing, and maintenance coordination across Cameroon.">Leads SMILE Property Management overseeing tenant relations, property marketing, and maintenance coordination across Cameroon.</div>
+          </div>
+        </div>
+        <!-- Prisca Zilla -->
+        <div class="member-card">
+          <div class="member-photo">
+            <img src="../images/Prisca Zilla.jpg" alt="Prisca Zilla — Administrative Assistant" loading="lazy">
+          </div>
+          <div class="member-info">
+            <div class="member-name">Zilla Prisca</div>
+            <div class="member-role" data-translate="Administrative Assistant &amp; S.G">Administrative Assistant &amp; S.G</div>
+            <div class="member-bio">Keeps the engine running — managing administrative operations, scheduling, client communication, and internal organisation across all SMILE divisions.</div>
+          </div>
+        </div>
+        <!-- placeholder for balance -->
+        <div style="display:flex;align-items:center;justify-content:center;border:1px dashed rgba(201,168,76,.15);border-radius:var(--card-radius);padding:2rem;opacity:.4;">
+          <div style="text-align:center;font-family:var(--font-display);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);">Position Open</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CREATIVE TEAM ══════════════════════════════════════ -->
+    <section class="section section-border fade-up">
+      <div class="section-eyebrow">Creative &amp; Technical Team</div>
+      <h2 class="section-title" style="margin-bottom:2rem;">The specialists who <em>execute.</em></h2>
+
+      <div class="team-grid">
+        <!-- Adamou Boris -->
+        <div class="member-card fade-up">
+          <div class="member-photo">
+            <img src="../images/Adamou Boris.jpg" alt="Adamou Boris — Head of Web Development" loading="lazy">
+          </div>
+          <div class="member-info">
+            <div class="member-name">Adamou Boris</div>
+            <div class="member-role">Head of Web Development</div>
+            <div class="member-bio">Leads web development — building fast, professional websites and digital experiences for SMILE clients.</div>
+          </div>
+        </div>
+        <!-- Gareth Azenaku -->
+        <div class="member-card fade-up">
+          <div class="member-photo">
+            <img src="../images/Gareth.jpg" alt="Gareth Azenaku — Head of Graphics" loading="lazy">
+          </div>
+          <div class="member-info">
+            <div class="member-name">Gareth Azenaku</div>
+            <div class="member-role">Head of Graphics Unit</div>
+            <div class="member-bio">Leads the graphic design unit — brand identities, visual systems, posters, and marketing collateral.</div>
+          </div>
+        </div>
+        <!-- Ngale Laure -->
+        <div class="member-card fade-up">
+          <div class="member-photo">
+            <img src="../images/Ngale Laure.jpeg" alt="Ngale Laure — Videography Unit" loading="lazy">
+          </div>
+          <div class="member-info">
+            <div class="member-name">Ngale Laure</div>
+            <div class="member-role">Videography &amp; Production</div>
+            <div class="member-bio">Handles camera work, production coordination, and visual storytelling across client projects and events.</div>
+          </div>
+        </div>
+        <!-- Bongwa Joel -->
+        <div class="member-card fade-up">
+          <div class="member-photo">
+            <img src="../images/Joel.jpg" alt="Bongwa Joel — Jr. Graphic Designer" loading="lazy">
+          </div>
+          <div class="member-info">
+            <div class="member-name">Bongwa Joel</div>
+            <div class="member-role">Jr. Graphic Designer</div>
+            <div class="member-bio">Supports the Graphics Unit with visual design, layout, and creative content production for client campaigns.</div>
+          </div>
+        </div>
+        <!-- Bimme Audrey -->
+        <div class="member-card fade-up">
+          <div class="member-photo member-photo-empty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Photo Coming Soon</span>
+          </div>
+          <div class="member-info">
+            <div class="member-name">Bimme Audrey</div>
+            <div class="member-role">Web Development</div>
+            <div class="member-bio">Contributes to SMILE's web development projects — front-end development, CMS implementation, and client site maintenance.</div>
+          </div>
+        </div>
+        <!-- Chitah Brenda -->
+        <div class="member-card fade-up">
+          <div class="member-photo member-photo-empty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Photo Coming Soon</span>
+          </div>
+          <div class="member-info">
+            <div class="member-name">Chitah Brenda</div>
+            <div class="member-role">Video Editor</div>
+            <div class="member-bio">Post-production specialist — video editing, colour grading, and delivery of final video content for clients.</div>
+          </div>
+        </div>
+        <!-- Fanka Yves -->
+        <div class="member-card fade-up">
+          <div class="member-photo member-photo-empty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Photo Coming Soon</span>
+          </div>
+          <div class="member-info">
+            <div class="member-name">Fanka Yves</div>
+            <div class="member-role">Social Media</div>
+            <div class="member-bio">Manages social media strategy, content scheduling, and community engagement for SMILE and its clients.</div>
+          </div>
+        </div>
+        <!-- Douglas Ife -->
+        <div class="member-card fade-up">
+          <div class="member-photo member-photo-empty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Photo Coming Soon</span>
+          </div>
+          <div class="member-info">
+            <div class="member-name">Douglas Ife</div>
+            <div class="member-role">Project Management</div>
+            <div class="member-bio">Coordinates project timelines, client deliverables, and internal team workflows to ensure every project runs smoothly.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional members -->
+      <div style="margin-top:1.5rem;" class="team-grid fade-up">
+        <div class="member-card">
+          <div class="member-photo member-photo-empty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Gowi Patience Sandra</span>
+          </div>
+          <div class="member-info">
+            <div class="member-name">Gowi Patience Sandra</div>
+            <div class="member-role">Community Management</div>
+            <div class="member-bio">Manages online communities, client relations, and grassroots engagement initiatives for SMILE and its partners.</div>
+          </div>
+        </div>
+        <div class="member-card">
+          <div class="member-photo member-photo-empty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Kindzeka Gilead</span>
+          </div>
+          <div class="member-info">
+            <div class="member-name">Kindzeka Gilead</div>
+            <div class="member-role">Photography · Collaborator</div>
+            <div class="member-bio">Collaborative photographer bringing professional editorial and event photography expertise to SMILE projects.</div>
+          </div>
+        </div>
+        <div style="border:1px solid rgba(201,168,76,.1);border-radius:var(--card-radius);display:flex;align-items:center;justify-content:center;padding:2rem;background:rgba(201,168,76,.02);">
+          <div style="text-align:center;"><a href="../pages/contact.html" style="color:var(--gold);text-decoration:none;font-family:var(--font-display);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;">Join Our Team</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ORG CHART ══════════════════════════════════════════ -->
+    <section class="section section-border fade-up">
+      <div class="section-eyebrow">Organisational Structure</div>
+      <h2 class="section-title" style="margin-bottom:2rem;">How SMILE <em>is structured.</em></h2>
+      <div class="org-chart-img">
+        <img src="../assets/images/workspace.jpg" alt="SMILE Organisational Chart" loading="lazy" style="display:none;">
+        <!-- Org chart image placeholder — replace img above with the org chart once resized -->
+        <div style="background:var(--navy-mid);padding:2rem;display:flex;flex-direction:column;align-items:center;gap:1rem;">
+          <div style="font-family:var(--font-display);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);">SMILE Communications — Organisational Structure</div>
+          <!-- Leadership -->
+          <div style="width:220px;background:rgba(42,127,255,.18);border:1px solid rgba(42,127,255,.35);border-radius:2px;padding:.75rem 1rem;text-align:center;">
+            <div style="font-family:var(--font-display);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem;">CEO / Co-Founder</div>
+            <div style="font-family:var(--font-display);font-size:.95rem;font-weight:700;">Fanka Michel</div>
+          </div>
+          <div style="width:1px;height:20px;background:var(--border);"></div>
+          <div style="display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap;justify-content:center;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+              <div style="width:180px;background:rgba(42,127,255,.12);border:1px solid var(--border);border-radius:2px;padding:.6rem 1rem;text-align:center;">
+                <div style="font-family:var(--font-display);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem;">COO &amp; S.G</div>
+                <div style="font-family:var(--font-display);font-size:.85rem;font-weight:700;">Josephina Kong</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+              <div style="width:180px;background:rgba(42,127,255,.12);border:1px solid var(--border);border-radius:2px;padding:.6rem 1rem;text-align:center;">
+                <div style="font-family:var(--font-display);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem;">Administrative Support</div>
+                <div style="font-family:var(--font-display);font-size:.85rem;font-weight:700;">Prisca Zilla</div>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:.75rem;color:var(--muted);text-align:center;margin-top:.5rem;max-width:500px;line-height:1.6;">Full organisational chart includes: SMILE Foundation (Josephina Kong), SMILE Communications (Fanka Michel), SMILE Property (Abole Fabrice), and all department heads — Graphics, Web, Video, Social Media, Project Mgmt, and Community teams.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BRAND AMBASSADOR ═══════════════════════════════════ -->
+    <section class="section fade-up">
+      <div class="section-eyebrow" data-translate="Brand Ambassador">Brand Ambassador</div>
+      <div class="amb-full" style="margin-top:1.5rem;">
+        <div class="amb-photo">
+          <video src="../images/Video of Brand Ambassador.mp4" controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+        </div>
+        <div class="amb-text">
+          <div style="font-family:var(--font-display);font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;">Brand Ambassador</div>
+          <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:700;margin-bottom:.5rem;">Laurice Mimosette</h2>
+          <div style="font-family:var(--font-display);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem;">The Face of SMILE</div>
+          <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;">Laurice Mimosette is the face of SMILE — embodying the agency's commitment to excellence, professionalism, and the bold ambition of a generation that builds its own path. She represents SMILE's vision across campaigns, events, social media, and digital platforms.</p>
+          <div style="font-family:var(--font-serif);font-style:italic;font-size:1.05rem;color:var(--gold-light);line-height:1.75;border-left:2px solid var(--gold);padding-left:1.25rem;margin-bottom:1.5rem;">"Representing SMILE means representing a commitment to real work, real results, and real impact."</div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="https://www.instagram.com/smileagency_24" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:.72rem;padding:.7rem 1.4rem;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              Follow on Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ JOIN CTA ════════════════════════════════════════════ -->
+    <section class="section-full fade-up">
+      <div class="section-inner" style="text-align:center;padding:clamp(3rem,6vw,5rem) 0;">
+        <div class="section-eyebrow" style="justify-content:center;">Join the SMILE Family</div>
+        <h2 class="section-title" style="margin-bottom:1rem;">Talented? Ambitious?<br><em>Let's talk.</em></h2>
+        <p style="color:var(--muted);max-width:460px;margin:0 auto 2.5rem;line-height:1.75;">We're always looking for driven creatives, strategists, and professionals who want to build something real.</p>
+        <a href="../pages/contact.html" class="btn btn-primary">Get in Touch <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>

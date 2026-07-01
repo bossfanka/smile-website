@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About SMILE Agency � Building visibility, developing talent, and creating real opportunities through structured communication, media, and community impact in Cameroon.">
+  <meta property="og:title" content="About SMILE Agency">
+  <link rel="canonical" href="https://smile.cm/pages/about.html">
+  <title>About SMILE � Building Visibility. Creating Opportunities.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* Hero secondary background */
+    .hero-secondary {
+      background-image: url('../images/Digi Mark.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+    .hero-secondary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,.75) 50%, rgba(0,0,0,.8) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Story layout */
+    .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .story-img { border-radius:var(--card-radius); overflow:hidden; border:1px solid var(--border); position:relative; }
+    .story-img img { width:100%; height:420px; object-fit:cover; object-position:center top; display:block; transition:transform .6s var(--ease-out); }
+    .story-img:hover img { transform:scale(1.03); }
+    .story-img-label { position:absolute; bottom:1rem; left:1rem; background:rgba(5,13,26,.82); border:1px solid var(--border); padding:.45rem 1rem; font-family:var(--font-display); font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); backdrop-filter:blur(8px); }
+
+    /* Values grid */
+    .values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+    .value-card { border:1px solid var(--border); border-radius:var(--card-radius); padding:1.75rem; background:var(--glass-light); transition:border-color .3s,transform .3s var(--ease-out); }
+    .value-card:hover { border-color:var(--gold); transform:translateY(-2px); }
+    .value-num { font-family:var(--font-display); font-size:2rem; font-weight:700; color:rgba(201,168,76,.2); line-height:1; margin-bottom:.5rem; }
+    .value-name { font-family:var(--font-display); font-size:.95rem; font-weight:700; margin-bottom:.5rem; }
+    .value-desc { font-size:.84rem; color:var(--muted); line-height:1.65; }
+
+    /* Mission / Vision */
+    .mv-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    .mv-card { border:1px solid var(--border); border-radius:var(--card-radius); padding:2.5rem; background:var(--navy-mid); position:relative; overflow:hidden; }
+    .mv-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--gold),transparent); }
+    .mv-label { font-family:var(--font-display); font-size:.65rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:.75rem; }
+    .mv-text { font-size:.95rem; color:var(--muted); line-height:1.8; }
+
+    /* Partnership */
+    .partner-card { display:grid; grid-template-columns:1fr 1.5fr; gap:0; border:1px solid var(--border); border-radius:var(--card-radius); overflow:hidden; background:var(--navy-mid); }
+    .partner-img { overflow:hidden; }
+    .partner-img img { width:100%; height:100%; min-height:280px; object-fit:cover; object-position:center; display:block; transition:transform .6s var(--ease-out); }
+    .partner-card:hover .partner-img img { transform:scale(1.04); }
+    .partner-info { padding:2.5rem; display:flex; flex-direction:column; justify-content:center; }
+
+    @media(max-width:1024px){
+      .story-grid { grid-template-columns:1fr; }
+      .values-grid { grid-template-columns:repeat(2,1fr); }
+      .mv-grid { grid-template-columns:1fr; }
+      .partner-card { grid-template-columns:1fr; }
+      .partner-img img { min-height:220px; }
+    }
+    @media(max-width:768px){
+      .values-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body class="lang-en" data-page="about">
+  <div class="preloader" id="preloader">
+    <div class="preloader-brand">SMILE</div>
+    <div class="preloader-line"></div>
+  </div>
+  <div id="header"></div>
+
+  <main class="page-shell">
+
+    <!-- ══ HERO ══════════════════════════════════════════════ -->
+    <section class="hero-secondary fade-up">
+      <div class="hero-grid" style="position:relative; z-index:2;">
+        <div class="hero-copy">
+          <div class="hero-eyebrow" data-translate="About SMILE">About SMILE</div>
+          <h1 class="hero-title">
+            <span data-translate="Building visibility,">Building visibility,</span><br><span data-translate="developing talent,">developing talent,</span><br><em data-translate="creating opportunity.">creating opportunity.</em>
+          </h1>
+          <p class="hero-text" data-translate="A structured multiservice agency built to solve a real gap - the lack of visibility, organisation, and opportunity for talents, businesses, and institutions across Cameroon and beyond.">
+            A structured multiservice agency built to solve a real gap - the lack of visibility, organisation, and opportunity for talents, businesses, and institutions across Cameroon and beyond.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ OUR STORY ══════════════════════════════════════════ -->
+    <section class="section fade-up">
+      <div class="story-grid">
+        <div>
+          <div class="section-eyebrow" data-translate="Our Story">Our Story</div>
+          <h2 class="section-title"><span data-translate="Not just another">Not just another</span><br><em data-translate="agency.">agency.</em></h2>
+          <p style="font-size:.98rem;color:var(--muted);line-height:1.85;margin-bottom:1.25rem;" data-translate="SMILE was not created to be just another agency. It was built as a structured system designed to solve a real gap — the lack of visibility, organisation, and opportunity for talents, businesses, and institutions.">
+            SMILE was not created to be just another agency. It was built as a structured system designed to solve a real gap � the lack of visibility, organisation, and opportunity for talents, businesses, and institutions.
+          </p>
+          <p style="font-size:.98rem;color:var(--muted);line-height:1.85;margin-bottom:1.25rem;" data-translate="From the beginning, the vision was clear: build something that connects communication, media, talent development, and management into one ecosystem capable of producing real results.">
+            From the beginning, the vision was clear: build something that connects communication, media, talent development, and management into one ecosystem capable of producing real results.
+          </p>
+          <p style="font-size:.98rem;color:var(--muted);line-height:1.85;margin-bottom:1.25rem;" data-translate="What started as a focused initiative around communication quickly evolved into a broader structure integrating media, sports, property management, and institutional support. This evolution was not accidental — it was driven by a deeper understanding that impact requires structure, and growth requires systems.">
+            What started as a focused initiative around communication quickly evolved into a broader structure integrating media, sports, property management, and institutional support. This evolution was not accidental — it was driven by a deeper understanding that impact requires structure, and growth requires systems.
+          </p>
+          <p style="font-size:.98rem;color:var(--muted);line-height:1.85;" data-translate="Today, SMILE is positioning itself not just as a service provider, but as a platform — one that connects people, ideas, and opportunities, and is built to scale beyond Yaoundé into a national and international presence.">
+            Today, SMILE is positioning itself not just as a service provider, but as a platform — one that connects people, ideas, and opportunities, and is built to scale beyond Yaoundé into a national and international presence.
+          </p>
+        </div>
+        <div class="fade-in">
+          <div class="story-img">
+            <img src="../images/About.jpg" alt="About SMILE" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ MISSION & VISION ═══════════════════════════════════ -->
+    <section class="section section-border fade-up">
+      <div class="section-eyebrow" data-translate="Purpose">Purpose</div>
+      <h2 class="section-title" style="margin-bottom:2rem;"><span data-translate="Mission &">Mission &</span><em data-translate="Vision.">Vision.</em></h2>
+      <div class="mv-grid">
+        <div class="mv-card">
+          <div class="mv-label" data-translate="Our Mission">Our Mission</div>
+          <p class="mv-text" data-translate="To build a structured ecosystem that enhances visibility, develops talent, and creates real opportunities for businesses, institutions, and individuals through strategic communication, media, and management solutions.">To build a structured ecosystem that enhances visibility, develops talent, and creates real opportunities for businesses, institutions, and individuals through strategic communication, media, and management solutions.</p>
+        </div>
+        <div class="mv-card">
+          <div class="mv-label" data-translate="Our Vision">Our Vision</div>
+          <p class="mv-text" data-translate="To become a leading platform that connects talent, brands, and opportunities — transforming how visibility and growth are created across Africa and beyond.">To become a leading platform that connects talent, brands, and opportunities — transforming how visibility and growth are created across Africa and beyond.</p>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;border:1px solid var(--border);border-radius:var(--card-radius);padding:2rem 2.5rem;background:var(--glass-light);display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
+        <div style="font-family:var(--font-serif);font-style:italic;font-size:1.6rem;color:var(--gold-light);" data-translate="Your Goals, Our Solutions">Your Goals, Our Solutions</div>
+        <div style="font-family:var(--font-display);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);" data-translate="SMILE Motto">SMILE Motto</div>
+      </div>
+    </section>
+
+    <!-- ══ STATS ══════════════════════════════════════════════ -->
+    <div class="stats-strip fade-up">
+      <div class="stat-item"><div class="stat-number">750K+</div><div class="stat-label">Video Views</div></div>
+      <div class="stat-item"><div class="stat-number">45+</div><div class="stat-label">Brand Assets Delivered</div></div>
+      <div class="stat-item"><div class="stat-number">12+</div><div class="stat-label">Web Launches</div></div>
+      <div class="stat-item"><div class="stat-number">3</div><div class="stat-label">Divisions · Cameroon</div></div>
+    </div>
+
+    <!-- ══ CORE VALUES ════════════════════════════════════════ -->
+    <section class="section fade-up">
+      <div class="section-eyebrow">Core Values</div>
+      <h2 class="section-title" style="margin-bottom:2rem;">What we stand <em>for.</em></h2>
+      <div class="values-grid">
+        <div class="value-card fade-up">
+          <div class="value-num">01</div>
+          <div class="value-name">Resilience</div>
+          <div class="value-desc">We push through challenges with determination, building systems that hold up under pressure and deliver consistently.</div>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-num">02</div>
+          <div class="value-name">Integrity &amp; Transparency</div>
+          <div class="value-desc">We operate with honesty in every interaction � clients know what to expect, and we deliver on our commitments.</div>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-num">03</div>
+          <div class="value-name">Professionalism</div>
+          <div class="value-desc">Every deliverable meets a high standard. Every interaction reflects the quality that SMILE is built to represent.</div>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-num">04</div>
+          <div class="value-name">Teamwork &amp; Mentorship</div>
+          <div class="value-desc">We grow together � mentoring emerging talent while collaborating with the discipline of a true professional team.</div>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-num">05</div>
+          <div class="value-name">Community Impact</div>
+          <div class="value-desc">Our work extends beyond clients. Through SMILE Foundation, we invest in the communities and youth that define our future.</div>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-num">06</div>
+          <div class="value-name">Quality of Service</div>
+          <div class="value-desc">We don't just complete tasks � we build long-term relationships grounded in results, accountability, and care.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ KEY PARTNERSHIP ════════════════════════════════════ -->
+    <section class="section section-border fade-up">
+      <div class="section-eyebrow">Key Partnerships</div>
+      <h2 class="section-title" style="margin-bottom:2rem;">Building together from <em>the ground up.</em></h2>
+      <div class="partner-card">
+        <div class="partner-img">
+          <img src="../images/_FUJ3829.jpg" alt="SMILE partnership signing with Académie Agneau de Dieu" loading="lazy">
+        </div>
+        <div class="partner-info">
+          <div style="font-family:var(--font-display);font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;">Official Partnership</div>
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:.5rem;">Académie Agneau de Dieu</h3>
+          <div style="font-family:var(--font-display);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem;">Grassroot Football Academy · Cameroon</div>
+          <p style="font-size:.92rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;">
+            SMILE's first major partnership — a full media and sponsorship agreement with Académie Agneau de Dieu. SMILE handles all club media, matchday coverage, player branding, digital presence, and provides equipment and jersey sponsorship. A real example of what structured support can do for a grassroot institution.
+          </p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <div style="border:1px solid var(--border);border-radius:2px;padding:.5rem 1rem;font-family:var(--font-display);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Media Coverage</div>
+            <div style="border:1px solid var(--border);border-radius:2px;padding:.5rem 1rem;font-family:var(--font-display);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Equipment Sponsor</div>
+            <div style="border:1px solid var(--border);border-radius:2px;padding:.5rem 1rem;font-family:var(--font-display);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Jersey &amp; Kit</div>
+            <div style="border:1px solid var(--border);border-radius:2px;padding:.5rem 1rem;font-family:var(--font-display);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Digital Branding</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ THREE FOUNDATIONS ══════════════════════════════════ -->
+    <section class="section fade-up">
+      <div class="section-eyebrow">Why SMILE Exists</div>
+      <h2 class="section-title" style="margin-bottom:2rem;">Three founding <em>motivations.</em></h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-eyebrow" style="font-size:1.4rem;margin-bottom:.75rem;">🤝</div>
+          <div class="card-title">Human Compassion</div>
+          <div class="card-body">A genuine desire to see people happy, supported, and empowered through practical solutions that make a real difference.</div>
+        </div>
+        <div class="card">
+          <div class="card-eyebrow" style="font-size:1.4rem;margin-bottom:.75rem;">⚡</div>
+          <div class="card-title">Talent &amp; Service</div>
+          <div class="card-body">The team saw the unique combination of skills they possessed � communication, media, and management. They decided to turn these into services that solve real problems.</div>
+        </div>
+        <div class="card">
+          <div class="card-eyebrow" style="font-size:1.4rem;margin-bottom:.75rem;">🎯</div>
+          <div class="card-title">Faith &amp; Purpose</div>
+          <div class="card-body">SMILE is inspired by a deeper purpose � to serve with integrity, kindness, and generosity, and to create lasting value for communities.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CTA ════════════════════════════════════════════════ -->
+    <section class="section-full fade-up">
+      <div class="section-inner" style="text-align:center;padding:clamp(3rem,6vw,5rem) 0;">
+        <div class="section-eyebrow" style="justify-content:center;">Work With Us</div>
+        <h2 class="section-title" style="margin-bottom:1rem;">Ready to start<br><em>building?</em></h2>
+        <p style="color:var(--muted);max-width:440px;margin:0 auto 2.5rem;line-height:1.75;">Tell us your goals. We'll build the structure, visibility, and execution to achieve them.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="../pages/contact.html" class="btn btn-primary">Get in Touch <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="../pages/services.html" class="btn btn-outline">Our Services</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="footer"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>
+

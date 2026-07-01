@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scroll Animations Test - SMILE</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .test-section {
+      min-height: 100vh;
+      padding: 4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .test-content {
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .test-item {
+      padding: 2rem;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+
+    h2 {
+      color: var(--gold);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: rgba(247,247,245,0.8);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .test-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="lang-en" data-page="test">
+  <div id="header"></div>
+  <main class="page-shell">
+    
+    <!-- Test 1: Fade-up animation -->
+    <section class="test-section">
+      <div class="test-content fade-up">
+        <h2>Test 1: Fade-Up Animation</h2>
+        <p>This section has the .fade-up class and should fade in and move up when scrolled into view.</p>
+      </div>
+    </section>
+
+    <!-- Test 2: Fade-in animation -->
+    <section class="test-section">
+      <div class="test-content fade-in">
+        <h2>Test 2: Fade-In Animation</h2>
+        <p>This section has the .fade-in class and should fade in smoothly when scrolled into view.</p>
+      </div>
+    </section>
+
+    <!-- Test 3: Grid with staggered animation -->
+    <section class="test-section">
+      <div class="test-content">
+        <h2>Test 3: Staggered Grid Items</h2>
+        <p>Grid items below should animate with stagger effect:</p>
+        <div class="test-grid" data-stagger>
+          <div class="test-item fade-up">
+            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Item 1</h3>
+            <p>Staggered animation #1</p>
+          </div>
+          <div class="test-item fade-up">
+            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Item 2</h3>
+            <p>Staggered animation #2</p>
+          </div>
+          <div class="test-item fade-up">
+            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Item 3</h3>
+            <p>Staggered animation #3</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Test 4: Multiple animations -->
+    <section class="test-section">
+      <div class="test-content fade-up">
+        <h2>Test 4: Performance & Cleanup</h2>
+        <p>Animations should only trigger once per element. Scroll up and down to verify elements don't re-animate after being marked as animated.</p>
+      </div>
+    </section>
+
+    <!-- Test 5: Data attribute animations -->
+    <section class="test-section">
+      <div class="test-content" data-animate="fade-up">
+        <h2>Test 5: Data Attribute Animation</h2>
+        <p>This element uses [data-animate="fade-up"] instead of a class.</p>
+      </div>
+    </section>
+
+    <!-- Test 6: Mobile responsiveness -->
+    <section class="test-section">
+      <div class="test-content fade-up">
+        <h2>Test 6: Mobile Responsiveness</h2>
+        <p>Animations should work smoothly on mobile (width &lt;= 768px) and desktop. Check on different screen sizes.</p>
+      </div>
+    </section>
+
+  </main>
+  <div id="footer"></div>
+
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Test output console -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('=== SMILE Scroll Animations Test ===');
+      
+      // Check if ScrollAnimations is initialized
+      if (window.scrollAnimations) {
+        console.log('✓ ScrollAnimations initialized');
+        console.log('  - Animated elements:', window.scrollAnimations.animatedElements.size);
+        console.log('  - Options:', window.scrollAnimations.options);
+      } else {
+        console.error('✗ ScrollAnimations not found');
+      }
+
+      // Monitor animation triggers
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.type === 'attributes' && mutation.attributeName === 'data-animated') {
+            const el = mutation.target;
+            console.log(`✓ Animated: ${el.className || el.tagName}`);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-animate], .fade-up, .fade-in').forEach((el) => {
+        observer.observe(el, { attributes: true });
+      });
+
+      // Test stagger calculation
+      const staggerParent = document.querySelector('[data-stagger]');
+      if (staggerParent) {
+        console.log('✓ Found stagger parent with', staggerParent.children.length, 'children');
+      }
+
+      console.log('=== Test Complete ===');
+    });
+  </script>
+</body>
+</html>

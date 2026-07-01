@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SMILE Services. Video Production, Branding, Social Media, SEO, Photography, Web Development, Advertising and Event Coverage.">
+  <meta property="og:title" content="SMILE Services. What We Do">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://smile.cm/pages/services.html">
+  <title>SMILE Services. What We Do</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* Hero secondary background */
+    .hero-secondary {
+      background-image: url('../images/Our services.jpg');
+      background-size: cover;
+      background-position: center 25%;
+      background-attachment: fixed;
+      position: relative;
+    }
+    .hero-secondary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,.75) 50%, rgba(0,0,0,.8) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── Service page specifics ── */
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+    }
+    .services-list .service-card {
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+    }
+    .services-list .service-card:last-child { border-bottom: none; }
+
+    .service-card-content {
+      padding: 0 2rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    /* Image placeholder sizing */
+    .svc-img-main { height: 220px; width: 100%; }
+    .svc-img-thumb { height: 100px; width: 100%; }
+    .svc-img-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: .6rem;
+    }
+    .svc-img-grid .svc-img-main {
+      grid-column: 1 / -1;
+    }
+
+    /* Process steps */
+    .process-steps {
+      display: flex; flex-direction: column; gap: .75rem;
+      margin-top: 1.25rem;
+    }
+    .process-step {
+      display: flex; gap: .85rem; align-items: flex-start;
+    }
+    .step-num {
+      width: 24px; height: 24px; flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: .6rem; font-weight: 700;
+      color: var(--gold);
+    }
+    .step-text { font-size: .88rem; color: var(--muted); line-height: 1.6; padding-top: .15rem; }
+
+    /* CTA inside card */
+    .service-cta {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: var(--font-display);
+      font-size: .72rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--gold); text-decoration: none;
+      margin-top: 1.5rem;
+      transition: gap .25s;
+    }
+    .service-cta:hover { gap: .8rem; }
+
+    /* Filter tabs */
+    .filter-tabs {
+      display: flex; gap: .5rem; flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filter-tab {
+      font-family: var(--font-display);
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: .45rem 1.1rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all .25s;
+    }
+    .filter-tab:hover, .filter-tab.active {
+      color: var(--gold); border-color: var(--gold);
+      background: rgba(201,168,76,.07);
+    }
+
+    @media (max-width: 768px) {
+      .service-card-content { grid-template-columns: 1fr; }
+      .svc-img-grid { grid-template-columns: 1fr; }
+      .svc-img-grid .svc-img-main { grid-column: auto; }
+    }
+  </style>
+</head>
+<body class="lang-en" data-page="services">
+
+  <div class="preloader" id="preloader">
+    <div class="preloader-brand">SMILE</div>
+    <div class="preloader-line"></div>
+  </div>
+
+  <div id="header"></div>
+
+  <main class="page-shell">
+
+    <!-- ══ HERO ══════════════════════════════════════════════ -->
+    <section class="hero-secondary fade-up">
+      <div class="hero-grid" style="position:relative; z-index:2;">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="lang-label-en">What We Do</span>
+            <span class="lang-label-fr">Ce que nous faisons</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="lang-label-en">Services built for<br><em>impact and results.</em></span>
+            <span class="lang-label-fr">Des services conçus pour<br><em>l'impact et les résultats.</em></span>
+          </h1>
+          <p class="hero-text">
+            <span class="lang-label-en">From cinematic video production to strategic branding � every service is delivered with precision, creativity, and a relentless focus on outcomes.</span>
+            <span class="lang-label-fr">De la production vidéo cinématique au branding stratégique. Chaque service est livré avec précision, créativité et un focus constant sur les résultats.</span>
+          </p>
+          <a href="../pages/contact.html" class="btn btn-primary" style="margin-top:1rem;">
+            <span class="lang-label-en">Request a Service</span>
+            <span class="lang-label-fr">Demander un devis</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ STATS ══════════════════════════════════════════════ -->
+    <div class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-number">8</div>
+        <div class="stat-label"><span class="lang-label-en">Core Services</span><span class="lang-label-fr">Services Clés</span></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label"><span class="lang-label-en">Divisions</span><span class="lang-label-fr">Divisions</span></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">750K+</div>
+        <div class="stat-label"><span class="lang-label-en">Reach Delivered</span><span class="lang-label-fr">Portée Générée</span></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label"><span class="lang-label-en">Creative Commitment</span><span class="lang-label-fr">Engagement Créatif</span></div>
+      </div>
+    </div>
+
+    <!-- ══ SERVICES LIST ═══════════════════════════════════════ -->
+    <section class="section">
+      <div class="section-eyebrow">
+        <span class="lang-label-en">Our Services</span>
+        <span class="lang-label-fr">Nos Services</span>
+      </div>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+        <h2 class="section-title" style="margin-bottom:0;">
+          <span class="lang-label-en">Click any service<br><em>to explore.</em></span>
+          <span class="lang-label-fr">Cliquez sur un service<br><em>pour explorer.</em></span>
+        </h2>
+        <p style="font-size:.85rem;color:var(--muted);max-width:320px;">
+          <span class="lang-label-en">Each card expands with full details, process steps, and image galleries.</span>
+          <span class="lang-label-fr">Chaque carte s'ouvre avec les détails, étapes et galeries d'images.</span>
+        </p>
+      </div>
+
+      <div class="services-list" id="services-list">
+
+        <!-- ─── 01. VIDEO PRODUCTION ────────────────────────── -->
+        <div class="service-card" id="video">
+          <div class="service-card-header">
+            <div class="service-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </div>
+            <div class="service-card-meta">
+              <div class="service-card-number">01</div>
+              <div class="service-card-name">
+                <span class="lang-label-en">Video Production</span>
+                <span class="lang-label-fr">Production Vidéo</span>
+              </div>
+              <div class="service-card-tagline">
+                <span class="lang-label-en">Cinematic storytelling that stops the scroll</span>
+                <span class="lang-label-fr">Storytelling cinématique qui retient l'attention</span>
+              </div>
+            </div>
+            <div class="service-card-toggle">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-body-inner">
+              <div class="service-card-content">
+                <!-- LEFT: description + features -->
+                <div>
+                  <p class="service-desc">
+                    <span class="lang-label-en">We produce high-impact video content. From brand films and commercials to event coverage and social media reels. Every frame is crafted with intention, from pre-production planning to final colour grade.</span>
+                    <span class="lang-label-fr">Nous produisons du contenu vidéo à fort impact. Des films de marque et publicités aux couvertures d'événements et reels. Chaque frame est conçu avec intention, de la pré-production au calibrage couleur final.</span>
+                  </p>
+                  <ul class="service-features">
+                    <li><span class="lang-label-en">Brand films & corporate videos</span><span class="lang-label-fr">Films de marque & vidéos corporate</span></li>
+                    <li><span class="lang-label-en">TV commercials & ad spots</span><span class="lang-label-fr">Spots TV & publicités</span></li>
+                    <li><span class="lang-label-en">Social media reels & short-form content</span><span class="lang-label-fr">Reels réseaux sociaux & contenu court</span></li>
+                    <li><span class="lang-label-en">Event documentation & highlight films</span><span class="lang-label-fr">Documentation d'événements & films résumés</span></li>
+                    <li><span class="lang-label-en">Drone / aerial cinematography</span><span class="lang-label-fr">Drone / cinématographie aérienne</span></li>
+                    <li><span class="lang-label-en">Post-production: editing, colour, sound</span><span class="lang-label-fr">Post-prod : montage, couleur, son</span></li>
+                  </ul>
+                  <div class="process-steps">
+                    <div class="process-step"><div class="step-num">1</div><div class="step-text"><span class="lang-label-en"><strong>Brief & Concept</strong> � We align on your goals and develop a creative concept.</span><span class="lang-label-fr"><strong>Brief & Concept</strong>. Nous alignons vos objectifs et développons un concept créatif.</span></div></div>
+                    <div class="process-step"><div class="step-num">2</div><div class="step-text"><span class="lang-label-en"><strong>Pre-Production</strong>. Scripting, storyboard, location scouting and scheduling.</span><span class="lang-label-fr"><strong>Pré-Production</strong>. Script, storyboard, repérage et planning.</span></div></div>
+                    <div class="process-step"><div class="step-num">3</div><div class="step-text"><span class="lang-label-en"><strong>Production</strong>. Professional shoot with full crew and equipment.</span><span class="lang-label-fr"><strong>Production</strong>. Tournage professionnel avec équipe et équipement complets.</span></div></div>
+                    <div class="process-step"><div class="step-num">4</div><div class="step-text"><span class="lang-label-en"><strong>Post & Delivery</strong>. Edit, colour grade, sound design and final delivery.</span><span class="lang-label-fr"><strong>Post & Livraison</strong>. Montage, étalonnage, design sonore et livraison finale.</span></div></div>
+                  </div>
+                  <a href="../pages/contact.html" class="service-cta">
+                    <span class="lang-label-en">Get a video quote</span>
+                    <span class="lang-label-fr">Demander un devis vidéo</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+                <!-- RIGHT: image gallery -->
+                <div>
+                  <div class="svc-img-grid">
+                    <!--
+                      IMAGE SLOT — Video Production
+                      Tell us: featured video thumbnail, BTS shot, equipment photo, past project still
+                    -->
+                    <div class="img-placeholder svc-img-main">
+                      <img src="../images/Camara on hand.webp" alt="Featured Video" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/bts on set.jpg" alt="BTS On-Set" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/Loam's Beauty Project image.jpeg" alt="Past Project" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── 02. BRANDING ───────────────────────────────── -->
+        <div class="service-card" id="branding">
+          <div class="service-card-header">
+            <div class="service-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="service-card-meta">
+              <div class="service-card-number">02</div>
+              <div class="service-card-name">
+                <span class="lang-label-en">Branding & Identity</span>
+                <span class="lang-label-fr">Branding & Identité</span>
+              </div>
+              <div class="service-card-tagline">
+                <span class="lang-label-en">Visual systems that command recognition</span>
+                <span class="lang-label-fr">Systèmes visuels qui imposent la reconnaissance</span>
+              </div>
+            </div>
+            <div class="service-card-toggle">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-body-inner">
+              <div class="service-card-content">
+                <div>
+                  <p class="service-desc">
+                    <span class="lang-label-en">We create comprehensive brand identities. From logo systems and colour palettes to full brand guidelines, packaging, and marketing collateral. We build brands that endure.</span>
+                    <span class="lang-label-fr">Nous créons des identités de marque complètes. Des systèmes de logo et palettes de couleurs aux guides de marque complets, packaging et supports marketing.</span>
+                  </p>
+                  <ul class="service-features">
+                    <li><span class="lang-label-en">Logo design & brand mark systems</span><span class="lang-label-fr">Design de logo & systèmes de marque</span></li>
+                    <li><span class="lang-label-en">Brand identity guidelines</span><span class="lang-label-fr">Charte graphique complète</span></li>
+                    <li><span class="lang-label-en">Typography & colour system</span><span class="lang-label-fr">Typographie & système couleur</span></li>
+                    <li><span class="lang-label-en">Packaging & print design</span><span class="lang-label-fr">Packaging & design print</span></li>
+                    <li><span class="lang-label-en">Marketing collateral & templates</span><span class="lang-label-fr">Supports marketing & templates</span></li>
+                    <li><span class="lang-label-en">Brand strategy & positioning</span><span class="lang-label-fr">Stratégie & positionnement de marque</span></li>
+                  </ul>
+                  <a href="../pages/contact.html" class="service-cta">
+                    <span class="lang-label-en">Start a branding project</span>
+                    <span class="lang-label-fr">Démarrer un projet de branding</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+                <div>
+                  <div class="svc-img-grid">
+                    <!--
+                      IMAGE SLOTS — Branding
+                      Tell us: brand identity mockup, logo showcase, packaging, guidelines page
+                    -->
+                    <div class="img-placeholder svc-img-main">
+                      <img src="../images/Brand identity mockup.jpg" alt="Brand Identity Mockup" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/Logo showcase.jpg" alt="Logo Showcase" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/Brand guidline.jpg" alt="Brand Guidelines" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── 03. SOCIAL MEDIA MANAGEMENT ───────────────── -->
+        <div class="service-card" id="social">
+          <div class="service-card-header">
+            <div class="service-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="service-card-meta">
+              <div class="service-card-number">03</div>
+              <div class="service-card-name">
+                <span class="lang-label-en">Social Media Management</span>
+                <span class="lang-label-fr">Gestion des Réseaux Sociaux</span>
+              </div>
+              <div class="service-card-tagline">
+                <span class="lang-label-en">Consistent presence, strategic growth</span>
+                <span class="lang-label-fr">Présence constante, croissance stratégique</span>
+              </div>
+            </div>
+            <div class="service-card-toggle">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-body-inner">
+              <div class="service-card-content">
+                <div>
+                  <p class="service-desc">
+                    <span class="lang-label-en">We manage your social media presence end-to-end. Strategy, content creation, scheduling, community management, and monthly analytics reporting.</span>
+                    <span class="lang-label-fr">Nous gérons votre présence sur les réseaux sociaux de A à Z. Stratégie, création de contenu, planification, gestion de communauté et rapports analytiques mensuels.</span>
+                  </p>
+                  <ul class="service-features">
+                    <li><span class="lang-label-en">Content strategy & editorial calendar</span><span class="lang-label-fr">Stratégie de contenu & calendrier éditorial</span></li>
+                    <li><span class="lang-label-en">Graphic & video content creation</span><span class="lang-label-fr">Création de contenu graphique & vidéo</span></li>
+                    <li><span class="lang-label-en">Platform management (IG, Facebook, TikTok, LinkedIn)</span><span class="lang-label-fr">Gestion des plateformes (IG, Facebook, TikTok, LinkedIn)</span></li>
+                    <li><span class="lang-label-en">Community engagement & moderation</span><span class="lang-label-fr">Engagement communautaire & modération</span></li>
+                    <li><span class="lang-label-en">Influencer partnerships</span><span class="lang-label-fr">Partenariats influenceurs</span></li>
+                    <li><span class="lang-label-en">Monthly performance reports</span><span class="lang-label-fr">Rapports de performance mensuels</span></li>
+                  </ul>
+                  <a href="../pages/contact.html" class="service-cta">
+                    <span class="lang-label-en">Grow your social presence</span>
+                    <span class="lang-label-fr">Développer votre présence</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+                <div>
+                  <div class="svc-img-grid">
+                    <!--
+                      IMAGE SLOTS — Social Media
+                      Tell us: content grid sample, analytics screenshot, before/after engagement
+                    -->
+                    <div class="img-placeholder svc-img-main">
+                      <img src="../images/content grid.jpg" alt="Content Grid" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/Analytics dashboard.jpg" alt="Analytics Dashboard" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/Likes.jpg" alt="Campaign Result" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── 04. SEO ────────────────────────────────────── -->
+        <div class="service-card" id="seo">
+          <div class="service-card-header">
+            <div class="service-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </div>
+            <div class="service-card-meta">
+              <div class="service-card-number">04</div>
+              <div class="service-card-name">SEO</div>
+              <div class="service-card-tagline">
+                <span class="lang-label-en">Rank higher, reach further</span>
+                <span class="lang-label-fr">Mieux classé, plus loin</span>
+              </div>
+            </div>
+            <div class="service-card-toggle">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-body-inner">
+              <div class="service-card-content">
+                <div>
+                  <p class="service-desc">
+                    <span class="lang-label-en">We implement data-driven SEO strategies that increase your organic visibility, drive qualified traffic, and deliver measurable ranking improvements across search engines.</span>
+                    <span class="lang-label-fr">Nous mettons en œuvre des stratégies SEO basées sur les données qui augmentent votre visibilité organique, génèrent du trafic qualifié et améliorent vos classements.</span>
+                  </p>
+                  <ul class="service-features">
+                    <li><span class="lang-label-en">Technical SEO audit & fixes</span><span class="lang-label-fr">Audit SEO technique & corrections</span></li>
+                    <li><span class="lang-label-en">Keyword research & content strategy</span><span class="lang-label-fr">Recherche de mots-clés & stratégie de contenu</span></li>
+                    <li><span class="lang-label-en">On-page & off-page optimisation</span><span class="lang-label-fr">Optimisation on-page & off-page</span></li>
+                    <li><span class="lang-label-en">Local SEO for African markets</span><span class="lang-label-fr">SEO local pour les marchés africains</span></li>
+                    <li><span class="lang-label-en">Link building & authority growth</span><span class="lang-label-fr">Link building & croissance d'autorité</span></li>
+                    <li><span class="lang-label-en">Monthly ranking & traffic reports</span><span class="lang-label-fr">Rapports mensuels de classement & trafic</span></li>
+                  </ul>
+                  <a href="../pages/contact.html" class="service-cta">
+                    <span class="lang-label-en">Improve your rankings</span>
+                    <span class="lang-label-fr">Améliorer vos classements</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+                <div>
+                  <div class="svc-img-grid">
+                    <!--
+                      IMAGE SLOTS — SEO
+                      Tell us: ranking graph, keyword research tools screenshot, results dashboard
+                    -->
+                    <div class="img-placeholder svc-img-main">
+                      <img src="../images/Ranking.jpg" alt="Rankings Traffic Growth Chart" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/Key word strategy image.png" alt="Keyword Strategy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/result screenshot.jpg" alt="Results Screenshot" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── 05. PHOTOGRAPHY ────────────────────────────── -->
+        <div class="service-card" id="photo">
+          <div class="service-card-header">
+            <div class="service-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div class="service-card-meta">
+              <div class="service-card-number">05</div>
+              <div class="service-card-name">
+                <span class="lang-label-en">Photography</span>
+                <span class="lang-label-fr">Photographie</span>
+              </div>
+              <div class="service-card-tagline">
+                <span class="lang-label-en">Images that tell your story perfectly</span>
+                <span class="lang-label-fr">Des images qui racontent votre histoire parfaitement</span>
+              </div>
+            </div>
+            <div class="service-card-toggle">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-body-inner">
+              <div class="service-card-content">
+                <div>
+                  <p class="service-desc">
+                    <span class="lang-label-en">Professional photography for brands, events, products, and people. We capture the moments and aesthetics that define your identity. With a cinematic, editorial eye.</span>
+                    <span class="lang-label-fr">Photographie professionnelle pour les marques, événements, produits et personnes. Nous capturons les moments et esthétiques qui définissent votre identité. Avec un regard cinématique et éditorial.</span>
+                  </p>
+                  <ul class="service-features">
+                    <li><span class="lang-label-en">Brand & corporate photography</span><span class="lang-label-fr">Photographie de marque & corporate</span></li>
+                    <li><span class="lang-label-en">Event & conference coverage</span><span class="lang-label-fr">Couverture d'événements & conférences</span></li>
+                    <li><span class="lang-label-en">Product & commercial photography</span><span class="lang-label-fr">Photographie produit & commerciale</span></li>
+                    <li><span class="lang-label-en">Editorial & portrait sessions</span><span class="lang-label-fr">Séances éditoriales & portraits</span></li>
+                    <li><span class="lang-label-en">Architectural & real estate photography</span><span class="lang-label-fr">Photographie architecturale & immobilière</span></li>
+                    <li><span class="lang-label-en">Professional post-processing & retouching</span><span class="lang-label-fr">Traitement & retouche professionnels</span></li>
+                  </ul>
+                  <a href="../pages/contact.html" class="service-cta">
+                    <span class="lang-label-en">Book a shoot</span>
+                    <span class="lang-label-fr">Réserver une séance</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+                <div>
+                  <div class="svc-img-grid">
+                    <!--
+                      IMAGE SLOTS — Photography
+                      Tell us: best photo sample, event coverage shot, product/brand photo, portrait
+                    -->
+                    <div class="img-placeholder svc-img-main">
+                      <img src="../images/Featured photography sample.jpg" alt="Featured Photography Sample" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/Event shot.jpg" alt="Event Shot" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/Brand product.jpg" alt="Brand Product" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── 06. WEB DEVELOPMENT ────────────────────────── -->
+        <div class="service-card" id="web">
+          <div class="service-card-header">
+            <div class="service-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="service-card-meta">
+              <div class="service-card-number">06</div>
+              <div class="service-card-name">
+                <span class="lang-label-en">Web Development</span>
+                <span class="lang-label-fr">Développement Web</span>
+              </div>
+              <div class="service-card-tagline">
+                <span class="lang-label-en">Websites that convert and impress</span>
+                <span class="lang-label-fr">Des sites web qui convertissent et impressionnent</span>
+              </div>
+            </div>
+            <div class="service-card-toggle">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-body-inner">
+              <div class="service-card-content">
+                <div>
+                  <p class="service-desc">
+                    <span class="lang-label-en">We design and build premium websites. From landing pages to full e-commerce platforms. Fast, responsive, SEO-optimised and visually striking. Every site is built to perform.</span>
+                    <span class="lang-label-fr">Nous concevons et construisons des sites web premium. Des pages d'atterrissage aux plateformes e-commerce complètes. Rapides, responsives, optimisés SEO et visuellement frappants.</span>
+                  </p>
+                  <ul class="service-features">
+                    <li><span class="lang-label-en">UI/UX design & wireframing</span><span class="lang-label-fr">Design UI/UX & wireframing</span></li>
+                    <li><span class="lang-label-en">Custom website development</span><span class="lang-label-fr">Développement de site sur mesure</span></li>
+                    <li><span class="lang-label-en">E-commerce & online store setup</span><span class="lang-label-fr">E-commerce & création de boutique en ligne</span></li>
+                    <li><span class="lang-label-en">CMS integration (WordPress, Webflow)</span><span class="lang-label-fr">Intégration CMS (WordPress, Webflow)</span></li>
+                    <li><span class="lang-label-en">Mobile-first & responsive design</span><span class="lang-label-fr">Design mobile-first & responsive</span></li>
+                    <li><span class="lang-label-en">Performance optimisation & hosting</span><span class="lang-label-fr">Optimisation des performances & hébergement</span></li>
+                  </ul>
+                  <a href="../pages/contact.html" class="service-cta">
+                    <span class="lang-label-en">Build your website</span>
+                    <span class="lang-label-fr">Construire votre site</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+                <div>
+                  <div class="svc-img-grid">
+                    <!--
+                      IMAGE SLOTS — Web Development
+                      Tell us: website screenshot/mockup, mobile view, past project site
+                    -->
+                    <div class="img-placeholder svc-img-main">
+                      <img src="../images/Website mockup.png" alt="Website Mockup" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/Mobile view.png" alt="Mobile View" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/Agneau Project Logo.jpg" alt="Past Project" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── 07. ADVERTISEMENT PRODUCTION ──────────────── -->
+        <div class="service-card" id="ads">
+          <div class="service-card-header">
+            <div class="service-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="service-card-meta">
+              <div class="service-card-number">07</div>
+              <div class="service-card-name">
+                <span class="lang-label-en">Advertisement Production</span>
+                <span class="lang-label-fr">Production Publicitaire</span>
+              </div>
+              <div class="service-card-tagline">
+                <span class="lang-label-en">Ads that persuade and convert</span>
+                <span class="lang-label-fr">Des publicités qui persuadent et convertissent</span>
+              </div>
+            </div>
+            <div class="service-card-toggle">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-body-inner">
+              <div class="service-card-content">
+                <div>
+                  <p class="service-desc">
+                    <span class="lang-label-en">We produce high-converting advertising content for digital and traditional channels. From social media paid ads and Google display campaigns to outdoor billboards and radio spots.</span>
+                    <span class="lang-label-fr">Nous produisons du contenu publicitaire à fort taux de conversion pour les canaux numériques et traditionnels. Des publicités payantes sur les réseaux sociaux aux panneaux d'affichage.</span>
+                  </p>
+                  <ul class="service-features">
+                    <li><span class="lang-label-en">Social media paid ad creatives</span><span class="lang-label-fr">Créations publicitaires pour réseaux sociaux</span></li>
+                    <li><span class="lang-label-en">Google & programmatic display ads</span><span class="lang-label-fr">Publicités display Google & programmatiques</span></li>
+                    <li><span class="lang-label-en">Outdoor / OOH design (billboards, banners)</span><span class="lang-label-fr">Design outdoor / OOH (panneaux, banniéres)</span></li>
+                    <li><span class="lang-label-en">Radio & podcast ad scripts & production</span><span class="lang-label-fr">Scripts & production radio / podcast</span></li>
+                    <li><span class="lang-label-en">Campaign strategy & media planning</span><span class="lang-label-fr">Stratégie de campagne & planification média</span></li>
+                    <li><span class="lang-label-en">Ad performance tracking & optimisation</span><span class="lang-label-fr">Suivi & optimisation des performances publicitaires</span></li>
+                  </ul>
+                  <a href="../pages/contact.html" class="service-cta">
+                    <span class="lang-label-en">Launch a campaign</span>
+                    <span class="lang-label-fr">Lancer une campagne</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+                <div>
+                  <div class="svc-img-grid">
+                    <!--
+                      IMAGE SLOTS — Advertisement
+                      Tell us: ad creative sample, billboard mockup, campaign results
+                    -->
+                    <div class="img-placeholder svc-img-main">
+                      <img src="../images/Ads creative.jpg" alt="Ad Creative" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/Billboard.jpg" alt="Billboard Mockup" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/campaign results.jpg" alt="Campaign Results" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── 08. EVENT COVERAGE ─────────────────────────── -->
+        <div class="service-card" id="events">
+          <div class="service-card-header">
+            <div class="service-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="service-card-meta">
+              <div class="service-card-number">08</div>
+              <div class="service-card-name">
+                <span class="lang-label-en">Event Coverage</span>
+                <span class="lang-label-fr">Couverture d'Événements</span>
+              </div>
+              <div class="service-card-tagline">
+                <span class="lang-label-en">Every moment captured, nothing missed</span>
+                <span class="lang-label-fr">Chaque moment capturé, rien de manqué</span>
+              </div>
+            </div>
+            <div class="service-card-toggle">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-body-inner">
+              <div class="service-card-content">
+                <div>
+                  <p class="service-desc">
+                    <span class="lang-label-en">Comprehensive event documentation combining video, photography, and live social coverage. We ensure your conference, gala, launch, or sporting event lives on long after the day ends.</span>
+                    <span class="lang-label-fr">Documentation complète d'événements combinant vidéo, photographie et couverture sociale en direct. Nous assurons que votre conférence, gala, lancement ou événement sportif perdure bien après la journée.</span>
+                  </p>
+                  <ul class="service-features">
+                    <li><span class="lang-label-en">Multi-camera event filming</span><span class="lang-label-fr">Tournage multi-caméras</span></li>
+                    <li><span class="lang-label-en">Professional event photography</span><span class="lang-label-fr">Photographie professionnelle d'événements</span></li>
+                    <li><span class="lang-label-en">Live social media coverage</span><span class="lang-label-fr">Couverture réseaux sociaux en direct</span></li>
+                    <li><span class="lang-label-en">Highlight reel production</span><span class="lang-label-fr">Production de highlight reel</span></li>
+                    <li><span class="lang-label-en">Interviews & testimonials capture</span><span class="lang-label-fr">Capture d'interviews & témoignages</span></li>
+                    <li><span class="lang-label-en">Same-day turnaround options available</span><span class="lang-label-fr">Options de livraison le jour même disponibles</span></li>
+                  </ul>
+                  <a href="../pages/contact.html" class="service-cta">
+                    <span class="lang-label-en">Cover my event</span>
+                    <span class="lang-label-fr">Couvrir mon événement</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+                <div>
+                  <div class="svc-img-grid">
+                    <!--
+                      IMAGE SLOTS — Event Coverage
+                      Tell us: event highlight photo, multi-camera setup, highlight reel thumbnail
+                    -->
+                    <div class="img-placeholder svc-img-main">
+                      <img src="../images/Event highligh photo.jpg" alt="Event Highlight Photo" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/live coverage.jpg" alt="Live Coverage" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                    <div class="img-placeholder svc-img-thumb">
+                      <img src="../images/Past event.jpg" alt="Past Event" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /services-list -->
+    </section>
+
+    <!-- ══ CTA ════════════════════════════════════════════════ -->
+    <section class="section-full fade-up">
+      <div class="section-inner" style="text-align:center;padding:clamp(3rem,6vw,4rem) 0;">
+        <div class="section-eyebrow" style="justify-content:center;margin-bottom:.75rem;">
+          <span class="lang-label-en">Not sure where to start?</span>
+          <span class="lang-label-fr">Vous ne savez pas par où commencer?</span>
+        </div>
+        <h2 class="section-title" style="margin-bottom:1rem;">
+          <span class="lang-label-en">Let's talk about<br><em>your project.</em></span>
+          <span class="lang-label-fr">Parlons de<br><em>votre projet.</em></span>
+        </h2>
+        <p style="color:var(--muted);font-size:.95rem;max-width:440px;margin:0 auto 2rem;">
+          <span class="lang-label-en">We offer free discovery calls to understand your goals and recommend the right services.</span>
+          <span class="lang-label-fr">Nous proposons des appels de découverte gratuits pour comprendre vos objectifs et recommander les bons services.</span>
+        </p>
+        <a href="../pages/contact.html" class="btn btn-primary">
+          <span class="lang-label-en">Book a Free Consultation</span>
+          <span class="lang-label-fr">Réserver une consultation gratuite</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>
+

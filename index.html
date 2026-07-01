@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SMILE - Building Visibility. Creating Opportunities. A structured agency connecting talent, brands, and institutions across Cameroon and beyond.">
+  <meta property="og:title" content="SMILE Agency - Your Goals, Our Solutions">
+  <meta property="og:description" content="Building Visibility. Creating Opportunities. A structured multiservice agency in Cameroon.">
+  <meta property="og:image" content="./assets/logos/smile-logo.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://smile.cm/">
+  <title>SMILE Agency - Your Goals, Our Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <style>
+    /* -- Hero -- */
+    .hero-primary {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('./assets/images/team-photo.jpg');
+      background-size: cover;
+      background-position: center top;
+      filter: brightness(.28) saturate(.8);
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(5,13,26,.82) 0%, rgba(5,13,26,.55) 50%, rgba(11,28,53,.7) 100%);
+    }
+    .hero-grid-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1280px; margin: 0 auto;
+      padding: clamp(6rem,12vw,10rem) clamp(1.5rem,4vw,3rem) clamp(4rem,8vw,7rem);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-logo-lockup {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .hero-logo-lockup img {
+      width: 64px; height: 64px; object-fit: contain;
+      filter: drop-shadow(0 0 16px rgba(201,168,76,.4));
+    }
+    .hero-logo-text { line-height: 1.15; }
+    .hero-logo-text .name {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 700;
+      letter-spacing: .2em; color: var(--white);
+    }
+    .hero-logo-text .tag {
+      font-family: var(--font-display);
+      font-size: .65rem; letter-spacing: .28em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .hero-eyebrow {
+      font-family: var(--font-display);
+      font-size: .72rem; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .hero-eyebrow::before { content:''; display:block; width:28px; height:1px; background:var(--gold); }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+      font-weight: 700; line-height: 1.05;
+      letter-spacing: -.01em;
+      margin-bottom: .8rem;
+    }
+    .hero-h1 em {
+      font-family: var(--font-serif);
+      font-style: italic; font-weight: 300;
+      color: var(--gold-light); display: block;
+    }
+    .hero-subtitle {
+      font-size: 1.05rem; color: var(--muted);
+      line-height: 1.7; max-width: 500px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-motto {
+      font-family: var(--font-display);
+      font-size: .72rem; letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,.6);
+      margin-bottom: .4rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+
+    .hero-right {
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .hero-img-main {
+      border-radius: var(--card-radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-img-main img {
+      width: 100%; height: 300px;
+      object-fit: cover; object-position: center top;
+      display: block;
+      transition: transform .6s var(--ease-out);
+    }
+    .hero-img-main:hover img { transform: scale(1.03); }
+    .hero-img-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(transparent, rgba(5,13,26,.85));
+      font-family: var(--font-display);
+      font-size: .65rem; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+    }
+    .hero-stat {
+      background: rgba(5,13,26,.7);
+      padding: 1.1rem .8rem; text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .hero-stat-n {
+      font-family: var(--font-display);
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--gold); line-height: 1;
+    }
+    .hero-stat-l {
+      font-family: var(--font-display);
+      font-size: .6rem; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--muted);
+      margin-top: .25rem;
+    }
+
+    /* Social links bar */
+    .social-bar {
+      position: absolute; bottom: 2rem; right: clamp(1.5rem,4vw,3rem);
+      z-index: 3;
+      display: flex; gap: .75rem; align-items: center;
+    }
+    .social-icon {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,.25);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all .25s;
+      font-size: .85rem;
+    }
+    .social-icon:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,.08); }
+    .social-icon svg { width: 14px; height: 14px; }
+
+    /* About strip */
+    .about-strip {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .about-img {
+      border-radius: var(--card-radius);
+      border: 1px solid var(--border);
+      overflow: hidden; position: relative;
+      height: 380px;
+    }
+    .about-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      display: block;
+      transition: transform .6s var(--ease-out);
+    }
+    .about-img:hover img { transform: scale(1.03); }
+    .about-img-label {
+      position: absolute; bottom: 1rem; left: 1rem;
+      background: rgba(5,13,26,.8);
+      border: 1px solid var(--border);
+      padding: .5rem 1rem;
+      font-family: var(--font-display);
+      font-size: .65rem; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--gold);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Divisions */
+    .divisions { display: grid; grid-template-columns: repeat(3,1fr); }
+    .division-tile {
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--border);
+      margin: -1px 0 0 -1px;
+      text-decoration: none; display: block;
+      background: var(--glass-light);
+      transition: background .3s, border-color .3s;
+      position: relative; overflow: hidden;
+    }
+    .division-tile::before {
+      content:''; position:absolute; bottom:0; left:0; right:100%;
+      height:2px; background:var(--gold);
+      transition: right .4s var(--ease-out);
+    }
+    .division-tile:hover { background: rgba(26,74,138,.15); border-color: rgba(201,168,76,.3); }
+    .division-tile:hover::before { right:0; }
+    .division-num { font-family:var(--font-display); font-size:.65rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:.5rem; }
+    .division-name { font-family:var(--font-display); font-size:1.2rem; font-weight:700; margin-bottom:.5rem; }
+    .division-desc { font-size:.85rem; color:var(--muted); line-height:1.65; }
+    .division-arrow { display:inline-flex; align-items:center; gap:.4rem; font-family:var(--font-display); font-size:.68rem; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin-top:1.2rem; transition:color .25s; }
+    .division-tile:hover .division-arrow { color:var(--gold); }
+
+    /* Services preview */
+    .services-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+    .service-tile {
+      background:var(--navy-mid); padding:1.75rem 1.5rem;
+      text-decoration:none; display:block;
+      transition:background .3s;
+      position:relative; overflow:hidden;
+    }
+    .service-tile::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(201,168,76,.04),rgba(42,127,255,.04)); opacity:0; transition:opacity .3s; }
+    .service-tile:hover { background:rgba(26,74,138,.18); }
+    .service-tile:hover::after { opacity:1; }
+    .st-icon { width:40px; height:40px; border:1px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--gold); margin-bottom:1rem; transition:border-color .3s,background .3s; }
+    .service-tile:hover .st-icon { border-color:var(--gold); background:rgba(201,168,76,.08); }
+    .st-name { font-family:var(--font-display); font-size:.95rem; font-weight:700; margin-bottom:.4rem; color:var(--white); }
+    .st-desc { font-size:.82rem; color:var(--muted); line-height:1.6; }
+
+    /* Work grid */
+    .work-grid { display:grid; grid-template-columns:2fr 1fr; gap:1.5rem; }
+    .work-card { border:1px solid var(--border); border-radius:var(--card-radius); overflow:hidden; background:var(--navy-mid); text-decoration:none; display:block; transition:border-color .3s,transform .3s var(--ease-out); }
+    .work-card:hover { border-color:var(--gold); transform:translateY(-3px); }
+    .work-card-img { position:relative; overflow:hidden; }
+    .work-card-img img { width:100%; height:220px; object-fit:cover; object-position:center top; display:block; transition:transform .5s var(--ease-out); }
+    .work-card:hover .work-card-img img { transform:scale(1.04); }
+    .work-card-img-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, transparent 40%, rgba(5,13,26,.75)); }
+    .work-card-info { padding:1.5rem; }
+    .wc-tag { font-family:var(--font-display); font-size:.65rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:.4rem; }
+    .wc-title { font-family:var(--font-display); font-size:1.1rem; font-weight:700; margin-bottom:.4rem; }
+    .wc-desc { font-size:.85rem; color:var(--muted); }
+    .work-col { display:flex; flex-direction:column; gap:1.5rem; }
+    .work-card.sm .work-card-img img { height:140px; }
+
+    /* Team preview */
+    .team-row { display:grid; grid-template-columns:repeat(5,1fr); gap:1.25rem; }
+    .team-card { text-align:center; }
+    .team-avatar { width:100%; aspect-ratio:3/4; border-radius:var(--card-radius); overflow:hidden; border:1px solid var(--border); margin-bottom:.75rem; transition:border-color .3s; position:relative; }
+    .team-avatar img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; transition:transform .5s var(--ease-out); }
+    .team-card:hover .team-avatar { border-color:var(--gold); }
+    .team-card:hover .team-avatar img { transform:scale(1.04); }
+    .team-name { font-family:var(--font-display); font-size:.92rem; font-weight:700; margin-bottom:.2rem; }
+    .team-role { font-family:var(--font-display); font-size:.63rem; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); }
+    .team-avatar-empty { background:rgba(11,28,53,.8); display:flex; align-items:center; justify-content:center; }
+    .team-avatar-empty svg { opacity:.2; }
+
+    /* Brand Ambassador */
+    .ambassador-block {
+      display:grid; grid-template-columns:1fr 1.5fr; gap:3rem; align-items:center;
+      border:1px solid var(--border); border-radius:var(--card-radius);
+      overflow:hidden;
+      background:var(--navy-mid);
+    }
+    .amb-img { height:400px; overflow:hidden; }
+    .amb-img img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; transition:transform .6s var(--ease-out); }
+    .ambassador-block:hover .amb-img img { transform:scale(1.03); }
+    .amb-info { padding:3rem 3rem 3rem 0; }
+
+    /* Client logos */
+    .clients-strip { display:flex; flex-wrap:wrap; gap:2rem; align-items:center; }
+    .client-badge {
+      height:60px; padding:.5rem 1.5rem;
+      border:1px solid rgba(201,168,76,.2);
+      border-radius:var(--card-radius);
+      display:flex; align-items:center; justify-content:center;
+      opacity:.6; transition:opacity .3s,border-color .3s;
+      background:rgba(255,255,255,.02);
+    }
+    .client-badge img { height:40px; max-width:120px; object-fit:contain; filter:grayscale(1) brightness(2); }
+    .client-badge:hover { opacity:1; border-color:rgba(201,168,76,.5); }
+    .client-badge.text-only {
+      font-family:var(--font-display); font-size:.75rem;
+      letter-spacing:.15em; text-transform:uppercase;
+      color:var(--muted); min-width:100px;
+    }
+
+    /* Video slot */
+    .video-placeholder {
+      background:rgba(11,28,53,.7);
+      border:1px dashed rgba(201,168,76,.3);
+      border-radius:var(--card-radius);
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      gap:.75rem; cursor:pointer;
+      transition:border-color .3s,background .3s;
+      position:relative; overflow:hidden;
+    }
+    .video-placeholder:hover { border-color:rgba(201,168,76,.6); background:rgba(26,74,138,.15); }
+    .vp-play {
+      width:56px; height:56px;
+      border:2px solid rgba(201,168,76,.5);
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      color:var(--gold);
+      transition:border-color .3s,background .3s,transform .3s;
+    }
+    .video-placeholder:hover .vp-play { border-color:var(--gold); background:rgba(201,168,76,.1); transform:scale(1.08); }
+    .vp-label { font-family:var(--font-display); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+    .vp-sub { font-size:.6rem; opacity:.4; font-family:var(--font-display); letter-spacing:.12em; }
+
+    /* CTA */
+    .cta-block { text-align:center; padding:clamp(3rem,7vw,6rem) 0; }
+
+    @media(max-width:1024px){
+      .hero-content { grid-template-columns:1fr; }
+      .hero-right { display:none; }
+      .team-row { grid-template-columns:repeat(3,1fr); }
+      .work-grid { grid-template-columns:1fr; }
+      .work-col { grid-row:auto; }
+      .services-grid { grid-template-columns:repeat(2,1fr); }
+      .ambassador-block { grid-template-columns:1fr; }
+      .amb-img { height:260px; }
+      .amb-info { padding:2rem; }
+    }
+    @media(max-width:768px){
+      .hero-content { grid-template-columns:1fr; padding-top:7rem; }
+      .divisions { grid-template-columns:1fr; }
+      .team-row { grid-template-columns:repeat(2,1fr); }
+      .services-grid { grid-template-columns:1fr; }
+      .about-strip { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body class="lang-en page-home" data-page="home">
+
+  <div class="preloader" id="preloader">
+    <img src="./assets/logos/smile-logo.png" alt="SMILE" style="width:64px;height:64px;object-fit:contain;margin-bottom:.75rem;opacity:.9;">
+    <div class="preloader-brand">SMILE</div>
+    <div class="preloader-line"></div>
+  </div>
+
+  <div id="header"></div>
+
+  <main class="page-shell">
+
+    <!-- ══ HERO ══════════════════════════════════════════════ -->
+    <section class="hero-primary">
+      <div class="hero-bg" id="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-grid-lines"></div>
+
+      <div class="hero-content">
+        <!-- LEFT -->
+        <div class="fade-up">
+          <div class="hero-logo-lockup">
+            <img src="./images/Logo de Branding.jpg" alt="SMILE Communications Logo" style="width: 80px; height: 80px; object-fit: contain; border-radius: 50%;">
+            <div class="hero-logo-text">
+              <div class="name">SMILE</div>
+              <div class="tag">Communications Agency</div>
+            </div>
+          </div>
+
+          <div class="hero-eyebrow" data-translate="Cameroon · Africa & Beyond">Cameroon · Africa &amp; Beyond</div>
+
+          <h1 class="hero-h1">
+            <span data-translate="Building Visibility">Building Visibility</span>.<br>
+            <em data-translate="Creating Opportunities">Creating Opportunities</em>.
+          </h1>
+
+          <p class="hero-subtitle" data-translate="A structured agency connecting talent, brands, and institutions through communication, media, and management solutions.">
+            A structured agency connecting talent, brands, and institutions through communication, media, and management solutions.
+          </p>
+
+          <div class="hero-motto" data-translate="Your Goals, Our Solutions">Your Goals, Our Solutions</div>
+
+          <div class="hero-actions">
+            <a href="./pages/services.html" class="btn btn-primary">
+              <span data-translate="Explore Services">Explore Services</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="./pages/contact.html" class="btn btn-outline" data-translate="Get in Touch">Get in Touch</a>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="hero-right fade-in">
+          <div class="hero-img-main">
+            <img src="./images/Full Team Photo.jpg" alt="SMILE team at work" loading="lazy">
+            <div class="hero-img-caption" data-translate="Our Team · Yaoundé, Cameroon">Our Team · Yaoundé, Cameroon</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social links -->
+      <div class="social-bar">
+        <a class="social-icon" href="https://www.instagram.com/smileagency_24" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="social-icon" href="https://www.facebook.com/share/1BCnCs9pXk/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a class="social-icon" href="https://www.youtube.com/@smileagency-24" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="social-icon" href="https://whatsapp.com/channel/0029VbCBSRy35fLwAUMuCl2e" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ══ ABOUT STRIP ════════════════════════════════════════ -->
+    <section class="section section-border fade-up">
+      <div class="about-strip">
+        <div>
+          <div class="section-eyebrow">About SMILE</div>
+          <h2 class="section-title">
+            Building visibility,<br><em>developing talent.</em>
+          </h2>
+          <p style="font-size:.98rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;">
+            SMILE is a structured multiservice agency focused on building visibility, developing talent, and creating real opportunities. We work with businesses, institutions, and individuals across communication, media, and property management to transform ideas into professional presence and long-term growth.
+          </p>
+          <p style="font-size:.98rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;">
+            Through our Foundation, we extend our impact by supporting youth, communities, and meaningful development initiatives across Cameroon.
+          </p>
+          <a href="./pages/about.html" class="btn btn-ghost">
+            Our Full Story
+            <svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div>
+          <div class="about-img">
+            <img src="./images/Full Team Photo.jpg" alt="SMILE workspace and team interaction" loading="lazy">
+            <div class="about-img-label">Yaoundé · Cameroon</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ DIVISIONS ══════════════════════════════════════════ -->
+    <section class="section fade-up">
+      <div class="section-eyebrow">Our Divisions</div>
+      <h2 class="section-title" style="margin-bottom:2rem;">Three pillars,<br><em>one vision.</em></h2>
+      <div class="divisions">
+        <a class="division-tile" href="./pages/communications.html">
+          <div class="division-num">Division 01</div>
+          <div class="division-name">SMILE Communications</div>
+          <div class="division-desc">Full-service creative agency - media production, branding, social media, photography, web development, and advertising.</div>
+          <div class="division-arrow">Explore <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <a class="division-tile" href="./pages/property.html">
+          <div class="division-num">Division 02</div>
+          <div class="division-name">SMILE Property</div>
+          <div class="division-desc">Professional property management - tenant relations, property marketing, and maintenance coordination across Cameroon.</div>
+          <div class="division-arrow">Explore <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <a class="division-tile" href="./pages/foundation.html">
+          <div class="division-num">Division 03</div>
+          <div class="division-name">SMILE Foundation</div>
+          <div class="division-desc">Social impact programs driving youth development, community empowerment, and opportunity creation at grassroots level.</div>
+          <div class="division-arrow">Explore <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ══ SERVICES OVERVIEW ═══════════════════════════════════ -->
+    <section class="section-full fade-up">
+      <div class="section-inner">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+          <div>
+            <div class="section-eyebrow">Our Services</div>
+            <h2 class="section-title" style="margin-bottom:0;">Structured solutions designed<br><em>to deliver results.</em></h2>
+          </div>
+          <a href="./pages/services.html" class="btn btn-outline">All Services</a>
+        </div>
+        <div class="services-grid">
+          <a class="service-tile" href="./pages/services.html#video">
+            <div class="st-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+            <div class="st-name">Media Production</div>
+            <div class="st-desc">Interviews, short films, match highlights, events, BTS content.</div>
+          </a>
+          <a class="service-tile" href="./pages/services.html#branding">
+            <div class="st-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+            <div class="st-name">Graphic Design &amp; Branding</div>
+            <div class="st-desc">Logos, posters, flyers, business cards, brand identity kits.</div>
+          </a>
+          <a class="service-tile" href="./pages/services.html#social">
+            <div class="st-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div class="st-name">Social Media Management</div>
+            <div class="st-desc">Daily posting, content creation, analytics &amp; community management.</div>
+          </a>
+          <a class="service-tile" href="./pages/services.html#web">
+            <div class="st-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div class="st-name">Website Creation</div>
+            <div class="st-desc">Simple, institutional, e-commerce &amp; portfolio websites.</div>
+          </a>
+          <a class="service-tile" href="./pages/services.html#photo">
+            <div class="st-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+            <div class="st-name">Photography</div>
+            <div class="st-desc">Event photography, business portraits, brand &amp; product shoots.</div>
+          </a>
+          <a class="service-tile" href="./pages/services.html#ads">
+            <div class="st-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <div class="st-name">Facebook &amp; Instagram Ads</div>
+            <div class="st-desc">Paid ad creatives, campaign strategy &amp; performance tracking.</div>
+          </a>
+          <a class="service-tile" href="./pages/services.html#pr">
+            <div class="st-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="st-name">Public Relations</div>
+            <div class="st-desc">Press releases, media invitations, crisis communication &amp; image consulting.</div>
+          </a>
+          <a class="service-tile" href="./pages/services.html#sports">
+            <div class="st-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></svg></div>
+            <div class="st-name">Sports Media</div>
+            <div class="st-desc">Matchday coverage, player branding, club digital presence &amp; sponsor activation.</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FEATURED WORK ═══════════════════════════════════════ -->
+    <section class="section fade-up">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+        <div>
+          <div class="section-eyebrow">Featured Work</div>
+          <h2 class="section-title" style="margin-bottom:0;">Selected <em>projects.</em></h2>
+        </div>
+        <a href="./pages/portfolio.html" class="btn btn-ghost">All work <svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-card-img">
+            <img src="./images/Picture With Partner.jpg" alt="Partnership with Académie Agneau de Dieu" loading="lazy">
+            <div class="work-card-img-overlay"></div>
+          </div>
+          <div class="work-card-info">
+            <div class="wc-tag">Sports Media Partnership</div>
+            <div class="wc-title">Académie Agneau de Dieu</div>
+            <div class="wc-desc">Official media partner and sponsor for a leading grassroot football academy in Cameroon. We handle matchday coverage, player branding, club digital presence, and equipment sponsorship.</div>
+          </div>
+        </div>
+        <div class="work-col">
+          <div class="work-card sm">
+            <div class="work-card-img">
+              <img src="./images/Full Team Photo.jpg" alt="SMILE team interaction" loading="lazy">
+              <div class="work-card-img-overlay"></div>
+            </div>
+            <div class="work-card-info">
+              <div class="wc-tag">Digital Transformation</div>
+              <div class="wc-title">Loam's Beauty</div>
+              <div class="wc-desc">Brand identity, video ads &amp; social media activation.</div>
+            </div>
+          </div>
+          <div class="work-card sm">
+            <div class="work-card-img">
+              <img src="./images/Picture With Partner.jpg" alt="SMILE workspace" loading="lazy">
+              <div class="work-card-img-overlay"></div>
+            </div>
+            <div class="work-card-info">
+              <div class="wc-tag">Branding</div>
+              <div class="wc-title">Millie Signatures</div>
+              <div class="wc-desc">Visual identity &amp; launch campaign for a premium fashion label.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PORTFOLIO ═════════════════════════════════════════ -->
+    <section class="section fade-up">
+      <div class="section-eyebrow" data-translate="Featured Work">Featured Work</div>
+      <h2 class="section-title" style="margin-bottom:2rem;"><span data-translate="Our Portfolio">Our Portfolio</span><br><em data-translate="Recent Projects.">Recent Projects.</em></h2>
+      <div style="text-align:center; margin-top:2rem;">
+        <a href="./pages/portfolio.html" class="btn btn-primary">
+          <span data-translate="View All Projects">View All Projects</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TEAM PREVIEW ═══════════════════════════════════════ -->
+    <section class="section fade-up">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+        <div>
+          <div class="section-eyebrow" data-translate="Leadership & Team">Leadership &amp; Team</div>
+          <h2 class="section-title" style="margin-bottom:0;"><span data-translate="The people behind">The people behind</span> <em data-translate="the work.">the work.</em></h2>
+        </div>
+        <a href="./pages/team.html" class="btn btn-ghost"><span data-translate="Full Team">Full Team</span> <svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="team-row">
+        <div class="team-card fade-up">
+          <div class="team-avatar">
+            <img src="./images/Fanka Michel.jpg" alt="Fanka Michel - CEO" loading="lazy">
+          </div>
+          <div class="team-name">Fanka Michel</div>
+          <div class="team-role" data-translate="CEO & Co-Founder">CEO &amp; Co-Founder</div>
+        </div>
+        <div class="team-card fade-up">
+          <div class="team-avatar">
+            <img src="./images/Josephina Kong.jpg" alt="Josephina Kong - COO" loading="lazy">
+          </div>
+          <div class="team-name">Josephina Kong</div>
+          <div class="team-role" data-translate="COO · Foundation Director">COO · Foundation Director</div>
+        </div>
+        <div class="team-card fade-up">
+          <div class="team-avatar team-avatar-empty" style="background:rgba(11,28,53,.8);border-style:dashed;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <div class="team-name">Abole Fabrice</div>
+          <div class="team-role">Property Director</div>
+        </div>
+        <div class="team-card fade-up">
+          <div class="team-avatar">
+            <img src="./images/Prisca Zilla.jpg" alt="Prisca Zilla - Administrative Assistant" loading="lazy">
+          </div>
+          <div class="team-name">Prisca Zilla</div>
+          <div class="team-role" data-translate="Administrative Assistant">Administrative Assistant</div>
+        </div>
+        <div class="team-card fade-up">
+          <div class="team-avatar">
+            <img src="./images/Adamou Boris.jpg" alt="Adamou Boris - Web Development" loading="lazy">
+          </div>
+          <div class="team-name">Adamou Boris</div>
+          <div class="team-role" data-translate="Head of Web Dev">Head of Web Dev</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BRAND AMBASSADOR ═══════════════════════════════════ -->
+    <section class="section fade-up">
+      <div class="section-eyebrow" data-translate="Brand Ambassador">Brand Ambassador</div>
+      <div class="ambassador-block" style="margin-top:1.5rem;">
+        <div class="amb-img">
+          <video src="./images/Video of Brand Ambassador.mp4" controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+        </div>
+        <div class="amb-info">
+          <div style="font-family:var(--font-display);font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;" data-translate="Brand Ambassador">Brand Ambassador</div>
+          <h3 style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;margin-bottom:.6rem;">Laurice Mimosette</h3>
+          <p style="font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;" data-translate="The face of SMILE - embodying the agency's commitment to excellence, professionalism, and the bold ambition of a generation that builds its own path. Laurice represents SMILE's vision across campaigns, events, and digital platforms.">The face of SMILE - embodying the agency's commitment to excellence, professionalism, and the bold ambition of a generation that builds its own path. Laurice represents SMILE's vision across campaigns, events, and digital platforms.</p>
+          <div style="font-family:var(--font-serif);font-style:italic;font-size:1.1rem;color:var(--gold-light);line-height:1.7;border-left:2px solid var(--gold);padding-left:1.25rem;" data-translate=""Your Goals, Our Solutions - that's not just a motto, it's a commitment we live every day."">"Your Goals, Our Solutions - that's not just a motto, it's a commitment we live every day."</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CLIENTS ════════════════════════════════════════════ -->
+    <section class="section section-border fade-up">
+      <div class="section-eyebrow" data-translate="Our Clients & Partners">Our Clients &amp; Partners</div>
+      <h2 class="section-title" style="margin-bottom:2rem;"><span data-translate="Trusted by">Trusted by</span> <em data-translate="those who build.">those who build.</em></h2>
+      <div class="clients-strip">
+        <div class="client-badge">
+          <img src="./images/Team Picture.jpg" alt="Académie Agneau de Dieu" style="filter:grayscale(1) brightness(3);height:36px;width:auto;object-fit:contain;">
+        </div>
+        <div class="client-badge text-only">Millie Signatures</div>
+        <div class="client-badge">
+          <img src="./images/Loam's Beauty Image.png" alt="Loam's Beauty" style="height:36px;width:auto;object-fit:contain;">
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CTA ════════════════════════════════════════════════ -->
+    <section class="section-full fade-up">
+      <div class="section-inner cta-block">
+        <div class="section-eyebrow" style="justify-content:center;" data-translate="Let's work together">Let's work together</div>
+        <h2 class="section-title" style="margin-bottom:1rem;"><span data-translate="Ready to build something">Ready to build something</span> <em data-translate="extraordinary?">extraordinary?</em></h2>
+        <p style="color:var(--muted);font-size:1rem;max-width:480px;margin:0 auto 2.5rem;line-height:1.75;" data-translate="Tell us about your vision. We'll bring the creativity, structure, and execution to make it real.">Tell us about your vision. We'll bring the creativity, structure, and execution to make it real.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="./pages/contact.html" class="btn btn-primary">Get in Touch <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="./pages/services.html" class="btn btn-outline" data-translate="Our Services">Our Services</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+  <script>
+    // Animate hero bg
+    const bg = document.getElementById('hero-bg');
+    if(bg) setTimeout(() => bg.classList.add('loaded'), 100);
+  </script>
+  <script src="./js/main.js"></script>
+  <script src="./js/animations.js"></script>
+</body>
+</html>

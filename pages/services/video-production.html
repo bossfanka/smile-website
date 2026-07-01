@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Production  SMILE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body class="lang-en" data-page="video production">
+  <div class="preloader" id="preloader">
+    <div class="preloader-brand">SMILE</div>
+    <div class="preloader-line"></div>
+  </div>
+  <div id="header"></div>
+  <main class="page-shell">
+    <section class="hero-secondary fade-up">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow"><span class="lang-label-en">Video Production</span><span class="lang-label-fr">Production Vidéo</span></div>
+          <h1 class="hero-title"><span class="lang-label-en">Cinematic media<br><em>that performs.</em></span><span class="lang-label-fr">Médias cinématographiques<br><em>qui performent.</em></span></h1>
+          <p class="hero-text"><span class="lang-label-en">From concept to post-production, we build videos that elevate your brand and amplify engagement.</span><span class="lang-label-fr">Du concept à la post-production, nous créons des vidéos qui élèvent votre marque et amplifient l'engagement.</span></p>
+          <a class="btn btn-primary" href="../../pages/contact.html"><span class="lang-label-en">Request a quote</span><span class="lang-label-fr">Demander un devis</span></a>
+        </div>
+        <div class="hero-visual fade-in"></div>
+      </div>
+    </section>
+
+    <section class="section fade-up">
+      <div class="section-eyebrow"><span class="lang-label-en">Production expertise</span><span class="lang-label-fr">Expertise production</span></div>
+      <div class="grid-3" style="margin-top: 2rem;">
+        <div class="card">
+          <div class="card-title"><span class="lang-label-en">Branded films</span><span class="lang-label-fr">Films de marque</span></div>
+          <div class="card-body"><span class="lang-label-en">Designed for stories that resonate across digital channels and live events.</span><span class="lang-label-fr">Conçus pour des histoires qui résonnent en digital et en événementiel.</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="lang-label-en">Event coverage</span><span class="lang-label-fr">Couverture événementielle</span></div>
+          <div class="card-body"><span class="lang-label-en">Live match capture and highlight reels for sponsors, stakeholders and fans.</span><span class="lang-label-fr">Capture de matchs en direct et reels de moments forts pour sponsors et fans.</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="lang-label-en">Content series</span><span class="lang-label-fr">Séries de contenu</span></div>
+          <div class="card-body"><span class="lang-label-en">Ongoing formats for social media, announcements and narrative campaigns.</span><span class="lang-label-fr">Formats récurrents pour réseaux sociaux, annonces et campagnes narratives.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Portfolio Modal -->
+    <div class="modal-overlay" id="serviceModal">
+      <div class="modal">
+        <button class="modal-close" onclick="closeServiceModal()">&times;</button>
+        
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitle">Video Production</h2>
+          <p class="modal-description" id="modalDescription">Explore our latest video production projects and case studies.</p>
+        </div>
+
+        <div class="modal-gallery">
+          <div class="gallery-container">
+            <img id="modalImage" class="gallery-image" src="https://images.unsplash.com/photo-1533000971552-e1d82d2dd289?w=900&h=400&fit=crop" alt="Project showcase">
+            <div class="gallery-counter"><span id="imageCounter">1</span> / <span id="imageTotal">3</span></div>
+          </div>
+          <p class="gallery-caption" id="modalCaption">Professional cinematic production capturing brand narratives with world-class equipment and creative vision.</p>
+        </div>
+
+        <div class="gallery-nav">
+          <button class="gallery-btn" onclick="previousImage()"><span class="lang-label-en">← Previous</span><span class="lang-label-fr">← Précédent</span></button>
+          <button class="gallery-btn" onclick="nextImage()"><span class="lang-label-en">Next →</span><span class="lang-label-fr">Suivant →</span></button>
+        </div>
+
+        <div class="modal-features">
+          <div class="feature-item">
+            <div class="feature-icon">🎬</div>
+            <div class="feature-title"><span class="lang-label-en">Full Production</span><span class="lang-label-fr">Production complète</span></div>
+            <div class="feature-text"><span class="lang-label-en">Concept, scripting, shooting, and post-production</span><span class="lang-label-fr">Concept, scénarisation, tournage et post-production</span></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🎥</div>
+            <div class="feature-title"><span class="lang-label-en">4K & 8K</span><span class="lang-label-fr">4K et 8K</span></div>
+            <div class="feature-text"><span class="lang-label-en">Ultra-high definition captures with premium color grading</span><span class="lang-label-fr">Captures ultra haute définition avec étalonnage de couleurs premium</span></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🎞️</div>
+            <div class="feature-title"><span class="lang-label-en">Animation</span><span class="lang-label-fr">Animation</span></div>
+            <div class="feature-text"><span class="lang-label-en">Motion graphics and 3D animation integration</span><span class="lang-label-fr">Intégration de graphiques animés et d'animation 3D</span></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="modal-cta" onclick="location.href='../../pages/contact.html'"><span class="lang-label-en">Get Started</span><span class="lang-label-fr">Commencer</span></button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer"></div>
+  <script src="../../js/main.js"></script>
+  <script>
+    // Service modal data for Video Production
+    const servicePortfolio = [
+      {
+        image: 'https://images.unsplash.com/photo-1533000971552-e1d82d2dd289?w=900&h=400&fit=crop',
+        caption: 'Professional cinematic production capturing brand narratives with world-class equipment and creative vision.'
+      },
+      {
+        image: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=900&h=400&fit=crop',
+        caption: 'High-energy event coverage with dynamic camera movements and professional color grading for maximum impact.'
+      },
+      {
+        image: 'https://images.unsplash.com/photo-1596573519127-69e442a58138?w=900&h=400&fit=crop',
+        caption: 'Post-production excellence with advanced editing, sound design, and visual effects for polished final deliverables.'
+      }
+    ];
+
+    let currentImageIndex = 0;
+
+    function openServiceModal() {
+      document.getElementById('serviceModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      loadImage(0);
+    }
+
+    function closeServiceModal() {
+      document.getElementById('serviceModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function loadImage(index) {
+      currentImageIndex = index;
+      const portfolio = servicePortfolio[index];
+      document.getElementById('modalImage').src = portfolio.image;
+      document.getElementById('modalCaption').textContent = portfolio.caption;
+      document.getElementById('imageCounter').textContent = index + 1;
+      document.getElementById('imageTotal').textContent = servicePortfolio.length;
+      
+      document.querySelector('.gallery-btn:nth-of-type(1)').disabled = index === 0;
+      document.querySelector('.gallery-btn:nth-of-type(2)').disabled = index === servicePortfolio.length - 1;
+    }
+
+    function nextImage() {
+      if (currentImageIndex < servicePortfolio.length - 1) {
+        loadImage(currentImageIndex + 1);
+      }
+    }
+
+    function previousImage() {
+      if (currentImageIndex > 0) {
+        loadImage(currentImageIndex - 1);
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('serviceModal');
+      if (!modal.classList.contains('active')) return;
+      
+      if (e.key === 'Escape') closeServiceModal();
+      if (e.key === 'ArrowRight') nextImage();
+      if (e.key === 'ArrowLeft') previousImage();
+    });
+
+    // Close on overlay click
+    document.getElementById('serviceModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('serviceModal')) {
+        closeServiceModal();
+      }
+    });
+
+    // Add click handler to cards or add a dedicated button
+    document.addEventListener('DOMContentLoaded', () => {
+      const viewGalleryBtns = document.querySelectorAll('.view-gallery-btn');
+      viewGalleryBtns.forEach(btn => {
+        btn.addEventListener('click', openServiceModal);
+      });
+    });
+  </script>
+</body>
+</html>
