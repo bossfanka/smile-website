@@ -278,7 +278,7 @@ function injectFooter() {
     <div class="footer-grid">
       <div>
         <div class="footer-brand-name" style="display:flex;align-items:center;gap:.75rem;">
-          <img src="${rel}assets/logos/smile-logo.png" alt="SMILE" style="width:36px;height:36px;object-fit:contain;" onerror="this.style.display='none';">
+          <img src="${rel}images/Logo de Branding.jpg" alt="SMILE" style="width:36px;height:36px;object-fit:contain;" onerror="this.style.display='none';">
           SMIL<span>E</span>
         </div>
         <p class="footer-tagline">
